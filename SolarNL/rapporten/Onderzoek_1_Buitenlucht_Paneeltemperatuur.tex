@@ -171,11 +171,15 @@ Op grond van de warmtebalans en temperatuurmodellen wordt een positieve samenhan
 
 \section{Hypothesen en toetsbare verwachtingen}
 
-Uit de warmtebalans volgt een conditionele verwachting: bij gelijke instraling, windsnelheid en thermische toestand leidt een hogere buitenluchttemperatuur tot een hogere moduletemperatuur. De meetreeks bevat echter geen gevalideerde instralings- en windcovariaten en is observationeel. Daarom wordt deze fysische verwachting niet opgevat als een toets van een geïsoleerd causaal effect.
+Uit de stationaire warmtebalans volgt een conditionele verwachting: bij gelijke instraling, windsnelheid en thermische toestand verschuift de moduletemperatuur ongeveer mee met de buitenluchttemperatuur. De beschikbare meetreeks is observationeel en bevat geen gevalideerde instralings- en windcovariaten. De hypotheses zijn daarom geformuleerd over meetbare associaties, niet over causaliteit.
 
-De analyse operationaliseert de verwachting in twee stappen. Ten eerste wordt per paneel de gepoolde associatie over alle uurparen beschreven. Ten tweede wordt onderzocht of de richting van de associatie behouden blijft wanneer het gemiddelde niveau van iedere meetdag wordt verwijderd. De vooraf geformuleerde verwachting is dat de binnen-daghelling positief is. De gepoolde uitkomst mag daarvan afwijken wanneer verschillen tussen dagen of meetperioden de variabelen gezamenlijk beïnvloeden. Dit is met name relevant voor de niet-overlappende tagperioden.
+\begin{description}
+    \item[H1 -- binnen-dagrelatie.] Binnen een meetdag hangt een hogere buitenluchttemperatuur samen met een hogere gemeten paneeltemperatuur. Per paneel verwachten we dus een positieve correlatie na dagcentrering.
+    \item[H2 -- consistentie over dagen.] De binnen-dagrelatie is niet uitsluitend het gevolg van één meetdag. We verwachten dat de correlatie op de meeste afzonderlijke meetdagen positief is.
+    \item[H3 -- gevoeligheid voor aggregatie.] De gepoolde samenhang kan afwijken van de binnen-dagrelatie, omdat dagen en meetperioden verschillende gemiddelden en sensorconfiguraties kunnen hebben. Een tekenverschil is daarmee een aanwijzing voor aggregatie- of periodegevoeligheid, niet automatisch een fysische omkering.
+\end{description}
 
-Er wordt geen formele nulhypothesetoets uitgevoerd. De regressiehellingen en dagblok-bootstrapintervallen worden gebruikt als beschrijvende effectmaten met onzekerheidsindicatie. Een interval dat nul uitsluit bewijst in deze observationele, geclusterde meetreeks geen causaliteit; evenmin betekent een interval dat nul bevat dat er geen fysische relatie bestaat.
+H1 en H2 worden beoordeeld met correlaties en dagblok-bootstrapintervallen; H3 wordt beoordeeld door gepoolde, daggecentreerde en UTC-uurgecorrigeerde uitkomsten naast elkaar te leggen. Er is geen formele nulhypothesetoets uitgevoerd. Een interval dat nul uitsluit bewijst in deze observationele, geclusterde meetreeks geen causaliteit; een interval dat nul bevat toont evenmin aan dat er geen fysische relatie bestaat.
 
 \section{Methode}
 
@@ -213,32 +217,32 @@ Tijdregistratie & InfluxDB-export & Solar Field meetregistratie & Export bevat t
 \end{tabularx}
 \end{table}
 
-De analysemethode volgt rechtstreeks uit de onderzoeksvraag. De gepoolde correlatie beschrijft de totale associatie in de geselecteerde metingen; dagcentrering onderzoekt of deze associatie overeind blijft wanneer stabiele verschillen tussen dagen worden verwijderd. De twee uitkomsten beantwoorden dus verschillende onderdelen van de vraag en worden naast elkaar geïnterpreteerd, niet als concurrerende schattingen van één universele natuurkundige constante.
+De analysemethode is rechtstreeks afgeleid van de onderzoeksvraag. De gepoolde correlatie is gebruikt om de totale associatie in de geselecteerde metingen te beschrijven; met dagcentrering is onderzocht of deze associatie overeind bleef nadat stabiele verschillen tussen dagen waren verwijderd. De twee uitkomsten beantwoorden verschillende onderdelen van de vraag en zijn daarom naast elkaar geïnterpreteerd.
 
 \subsection{Meetgegevens en selectie}
 
-De analyse gebruikt paneeltemperaturen uit de Pt100-kanalen en de gelijktijdige buitenluchttemperatuur uit de PVMET500-reeks. De meetgegevens beslaan 23--28 oktober en 9--17 november 2026. De twee Pt100-tagperioden overlappen niet. KNMI-gegevens en elektrische paneelgrootheden zijn niet in deze deelanalyse opgenomen. Na selectie zijn per paneel 314 complete uurparen beschikbaar, verdeeld over 15 meetdagen. De koppeling en kwaliteitsselectie worden hieronder beschreven.
+De analyse gebruikte paneeltemperaturen uit de Pt100-kanalen en de gelijktijdige buitenluchttemperatuur uit de PVMET500-reeks. De meetgegevens besloegen 23--28 oktober en 9--17 november 2026. De twee Pt100-tagperioden overlappen niet. KNMI-gegevens en elektrische paneelgrootheden zijn niet in deze deelanalyse opgenomen. Na selectie bleven per paneel 314 complete uurparen over, verdeeld over 15 meetdagen. De koppeling en kwaliteitsselectie zijn als volgt uitgevoerd.
 
 \subsection{Dataverwerking en analyseeenheid}
 
-Buitenlucht- en paneeltemperaturen zijn op tijdstempel gekoppeld. Een buitenluchtmeting is alleen gebruikt wanneer de dichtstbijzijnde meting maximaal twee minuten van de paneelmeting afwijkt. Daarna zijn per paneel uurgemiddelden berekend. De analyseeenheid is daarmee een paneel-uurpaar, niet een ruwe sensorregistratie. Een enkele buitenluchttemperatuur boven \(40\,^\circ\mathrm{C}\) is als foutkandidaat niet in de analysekolom opgenomen; de ruwe waarde is behouden. De gevoeligheid voor alternatieve tijdkoppelings-, aggregatie- en uitschieterkeuzes is niet doorgerekend en blijft een beperking.
+Buitenlucht- en paneeltemperaturen zijn op tijdstempel gekoppeld. Een buitenluchtmeting is alleen gebruikt wanneer de dichtstbijzijnde meting maximaal twee minuten van de paneelmeting afwijkt. Daarna zijn per paneel uurgemiddelden berekend. De analyseeenheid was daarmee een paneel-uurpaar en geen ruwe sensorregistratie. Een enkele buitenluchttemperatuur boven \(40\,^\circ\mathrm{C}\) is als foutkandidaat niet in de analysekolom opgenomen; de ruwe waarde is behouden. De gevoeligheid voor alternatieve tijdkoppelings-, aggregatie- en uitschieterkeuzes is niet doorgerekend en bleef daardoor een beperking.
 
 De hoofd- en alternatieve Pt100-tags zijn op paneelnummer aan het beoogde PV-paneel gekoppeld. Omdat de tags in verschillende perioden zijn gebruikt en niet overlappen, kan een vaste offset tussen beide kanalen niet met deze dataset worden geschat. Deze koppeling berust dus op de veronderstelling dat de labels hetzelfde fysieke meetpunt beogen; de meetreeks kan die veronderstelling niet zelfstandig valideren.
 
 \subsection{Correlatie en regressie}
 
-Pearson-correlatie \(r\) beschrijft de richting en sterkte van de lineaire samenhang tussen de buitenluchttemperatuur \(T_a\) en paneeltemperatuur \(T_m\) \cite{nistcorr}. Spearman-correlatie \(\rho_s\) is aanvullend berekend op basis van de rangnummers van de waarnemingen; deze maat beschrijft of de variabelen doorgaans in dezelfde of tegengestelde richting veranderen, ook als het patroon niet rechtlijnig is \cite{spearman}.
+Pearson-correlatie \(r\) is gebruikt om de richting en sterkte van de lineaire samenhang tussen de buitenluchttemperatuur \(T_a\) en paneeltemperatuur \(T_m\) \cite{nistcorr}. Spearman-correlatie \(\rho_s\) is aanvullend berekend op basis van de rangnummers van de waarnemingen; deze maat beschrijft of de variabelen doorgaans in dezelfde of tegengestelde richting veranderen, ook als het patroon niet rechtlijnig is \cite{spearman}.
 
 De verandering per graad is geschat met een afzonderlijke lineaire regressie voor elk paneel:
 \begin{equation}
 T_{m,i}=\beta_0+\beta_1T_{a,i}+\varepsilon_i,
 \label{eq:results_model}
 \end{equation}
-waarin \(\beta_1\) de geschatte verandering in paneeltemperatuur per \(1\,^\circ\mathrm{C}\) verschil in buitenluchttemperatuur is en \(\varepsilon_i\) het residu aanduidt. De helling is ongecorrigeerd: instraling, wind en tijdstip zijn niet als verklarende variabelen in dit model opgenomen.
+waarin \(\beta_1\) de geschatte verandering in paneeltemperatuur per \(1\,^\circ\mathrm{C}\) verschil in buitenluchttemperatuur is en \(\varepsilon_i\) het residu aanduidt. De helling was ongecorrigeerd: instraling, wind en tijdstip zijn niet als verklarende variabelen in dit model opgenomen.
 
 \subsection{Gepoolde versus daggecentreerde analyse}
 
-De gepoolde regressie beschrijft variatie binnen en tussen meetdagen in één helling. Om te onderzoeken of daggemiddelden deze uitkomst beïnvloeden, is aanvullend een binnen-dagvergelijking berekend. Voor iedere meetdag \(d\) zijn de gemiddelden van de buitenlucht- en paneeltemperatuur afgetrokken:
+De gepoolde regressie combineerde variatie binnen en tussen meetdagen in één helling. Om te onderzoeken of daggemiddelden deze uitkomst beïnvloeden, is aanvullend een binnen-dagvergelijking berekend. Voor iedere meetdag \(d\) zijn de gemiddelden van de buitenlucht- en paneeltemperatuur afgetrokken:
 \begin{align}
 \widetilde{T}_{a,di}&=T_{a,di}-\overline{T}_{a,d},\\
 \widetilde{T}_{m,p,di}&=T_{m,p,di}-\overline{T}_{m,p,d}.
@@ -247,16 +251,16 @@ Daarna zijn Pearson-correlatie \(r_W\) en regressiehelling \(\beta_W\) tussen de
 
 \subsection{Reikwijdte van de regressiemodellen}
 
-De gepoolde regressie bevat alleen de buitenluchttemperatuur. De daggecentreerde analyse verwijdert daggemiddelden, maar neemt geen instraling, wind of tijdstip als afzonderlijke covariaten mee. De derde deelvraag wordt daarom beantwoord als een beoordeling van de reikwijdte van de beschikbare data: de verwachte positieve binnen-dagassociatie wordt descriptief ondersteund, maar lineariteit, afwezigheid van confounding en een zelfstandige causale invloed worden niet vastgesteld.
+De gepoolde regressie bevatte alleen de buitenluchttemperatuur. De daggecentreerde analyse verwijdert daggemiddelden, maar neemt geen instraling, wind of tijdstip als afzonderlijke covariaten mee. De derde deelvraag wordt daarom beantwoord als een beoordeling van de reikwijdte van de beschikbare data: de verwachte positieve binnen-dagassociatie wordt descriptief ondersteund, maar lineariteit, afwezigheid van confounding en een zelfstandige causale invloed worden niet vastgesteld.
 
-Een lokale instralingsmeting kan pas in een gecorrigeerd fysisch model worden opgenomen wanneer meetgrootheid, eenheid, kalibratie, oriëntatie en tijdsdekking voldoende zijn vastgelegd en de waarden op de paneelmetingen kunnen worden afgestemd. In de huidige analyse is geen gevalideerde instralingsvariabele opgenomen. Ook ontbreekt een gevalideerde windreeks. Er wordt daarom geen gecorrigeerde regressiehelling gerapporteerd.
+Een lokale instralingsmeting kan pas in een gecorrigeerd fysisch model worden opgenomen wanneer meetgrootheid, eenheid, kalibratie, oriëntatie en tijdsdekking voldoende zijn vastgelegd en de waarden op de paneelmetingen kunnen worden afgestemd. In deze analyse is geen gevalideerde instralingsvariabele opgenomen. Ook ontbreekt een gevalideerde windreeks. Daarom is geen meteorologisch gecorrigeerde regressiehelling gerapporteerd.
 
 \subsection{Tijdstipgecorrigeerde gevoeligheidsanalyse}
 Naast dagcentrering is een aanvullende regressie berekend waarin de gemiddelde dagtijd wordt vastgehouden. Per UTC-uur is het gemiddelde van buitenlucht- en paneeltemperatuur afgetrokken; de helling tussen de resterende afwijkingen is de uurgecorrigeerde associatie. Dit controleert voor systematische verschillen tussen uren van de dag, maar niet voor instraling, wind, seizoen of sensoroffset. Het model kan daarom niet als volledige meteorologische correctie worden geïnterpreteerd.
 
 \subsection{Onzekerheidsbepaling}
 
-Voor iedere regressiehelling is een 95\%-dagblok-bootstrapinterval berekend. Daarbij zijn volledige meetdagen 2.000 keer met teruglegging getrokken en is de helling per trekking opnieuw geschat. Door dagen als blokken te trekken, blijven waarnemingen binnen dezelfde dag bij elkaar. De intervallen beschrijven de variatie tussen de beschikbare meetdagen onder deze analysemethode; zij bevatten geen afzonderlijke kalibratie- of instrumentele onzekerheid.
+Voor de gepoolde en UTC-uurgecorrigeerde regressiehellingen zijn 95\%-dagblok-bootstrapintervallen berekend. Daarbij zijn volledige meetdagen 2.000 keer met teruglegging getrokken en is de helling per trekking opnieuw geschat. Door dagen als blokken te trekken, blijven waarnemingen binnen dezelfde dag bij elkaar. De intervallen beschrijven de variatie tussen de beschikbare meetdagen onder deze analysemethode; zij bevatten geen afzonderlijke kalibratie- of instrumentele onzekerheid.
 
 \section{Datakwaliteit en modelaannames}
 
