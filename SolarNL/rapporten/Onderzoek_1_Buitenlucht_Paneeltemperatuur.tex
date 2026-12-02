@@ -140,15 +140,13 @@ De hypothese beschrijft een verwachte associatie in observationele metingen. Zij
 
 \subsection{Meetgegevens en selectie}
 
-De analyse gebruikt de SolarNL-datasheet met paneeltemperatuurmetingen en de gelijktijdige buitenluchttemperatuur uit de PVMET500-reeks. KNMI-gegevens zijn niet gebruikt. De ruwe waarden zijn op tijdstempel gekoppeld; een buitenluchttemperatuur is alleen gekoppeld wanneer de dichtstbijzijnde meting maximaal twee minuten van de paneelmeting afwijkt. Een enkele buitenluchttemperatuur boven \(40\,^\circ\mathrm{C}\) is als foutkandidaat niet in de analysekolom opgenomen; de oorspronkelijke ruwe waarde is behouden.
-
-Per paneel zijn het hoofdkanaal en de alternatieve Pt100-tag op basis van hetzelfde paneelnummer gekoppeld. De beschikbare Pt100-metingen vallen in twee niet-overlappende perioden: 23 tot en met 28 oktober en 9 tot en met 17 november 2026. De waarden zijn per paneel naar uurgemiddelden geaggregeerd. Voor de correlatie- en regressieanalyse zijn per paneel 314 complete uurparen beschikbaar, verdeeld over 15 meetdagen. Tijden zijn in UTC verwerkt.
+De analyse gebruikt paneeltemperaturen uit de Pt100-kanalen en de gelijktijdige buitenluchttemperatuur uit de PVMET500-reeks. De meetgegevens beslaan 23--28 oktober en 9--17 november 2026. De twee Pt100-tagperioden overlappen niet. KNMI-gegevens en elektrische paneelgrootheden zijn niet in deze deelanalyse opgenomen. Na selectie zijn per paneel 314 complete uurparen beschikbaar, verdeeld over 15 meetdagen. De koppeling en kwaliteitsselectie worden hieronder beschreven.
 
 \subsection{Dataverwerking en analyseeenheid}
 
-De tijdstempels van paneeltemperatuur en buitenluchttemperatuur zijn gekoppeld met een maximale afwijking van twee minuten. Daarna zijn de gekoppelde waarden per paneel naar uurgemiddelden geaggregeerd. Deze keuze beperkt de invloed van kleine tijdstempelverschillen en maakt de acht panelen onderling op dezelfde tijdschaal vergelijkbaar. De analyseeenheid is daarmee een paneel-uurpaar, niet een afzonderlijke ruwe sensorregistratie. Na selectie zijn 314 complete uurparen per paneel beschikbaar, verdeeld over 15 meetdagen.
+Buitenlucht- en paneeltemperaturen zijn op tijdstempel gekoppeld. Een buitenluchtmeting is alleen gebruikt wanneer de dichtstbijzijnde meting maximaal twee minuten van de paneelmeting afwijkt. Daarna zijn per paneel uurgemiddelden berekend. De analyseeenheid is daarmee een paneel-uurpaar, niet een ruwe sensorregistratie. Een enkele buitenluchttemperatuur boven \(40\,^\circ\mathrm{C}\) is als foutkandidaat niet in de analysekolom opgenomen; de ruwe waarde is behouden. De gevoeligheid voor alternatieve tijdkoppelings-, aggregatie- en uitschieterkeuzes is niet doorgerekend en blijft een beperking.
 
-De meetperioden zijn niet aaneengesloten: de beschikbare Pt100-metingen vallen in de perioden 23--28 oktober en 9--17 november 2026. De koppeling van de hoofdkanaalmeting en alternatieve Pt100-tag is gebaseerd op het paneelnummer. Omdat de perioden niet overlappen, kan de analyse een vaste offset tussen beide tags niet rechtstreeks bepalen. De waarden boven \(40\,^\circ\mathrm{C}\) in het buitenluchtkanaal zijn als foutkandidaat niet in de analysekolom opgenomen; de ruwe meetwaarde blijft behouden. Deze selectie is een datakwaliteitsbeslissing en moet bij een heranalyse expliciet worden gevarieerd om te bepalen of de uitkomsten ervan afhangen.
+De hoofd- en alternatieve Pt100-tags zijn op paneelnummer aan het beoogde PV-paneel gekoppeld. Omdat de tags in verschillende perioden zijn gebruikt en niet overlappen, kan een vaste offset tussen beide kanalen niet met deze dataset worden geschat. Deze koppeling berust dus op de veronderstelling dat de labels hetzelfde fysieke meetpunt beogen; de meetreeks kan die veronderstelling niet zelfstandig valideren.
 
 \subsection{Correlatie en regressie}
 
@@ -172,21 +170,21 @@ Daarna zijn Pearson-correlatie \(r_W\) en regressiehelling \(\beta_W\) tussen de
 
 \subsection{Reikwijdte van de regressiemodellen}
 
-De regressie in vergelijking~\ref{eq:results_model} is per paneel ongecorrigeerd: alleen de buitenluchttemperatuur is als verklarende variabele opgenomen. Tijdstip, instraling en wind zijn niet als covariaten gemodelleerd. Daarom beantwoorden de huidige correlaties en hellingen de eerste twee deelvragen, maar niet de derde deelvraag over een vergelijking vóór en na correctie.
+De gepoolde regressie bevat alleen de buitenluchttemperatuur. De daggecentreerde analyse verwijdert daggemiddelden, maar neemt geen instraling, wind of tijdstip als afzonderlijke covariaten mee. De derde deelvraag wordt daarom beantwoord als een beoordeling van de reikwijdte van de beschikbare data: de verwachte positieve binnen-dagassociatie wordt descriptief ondersteund, maar lineariteit, afwezigheid van confounding en een zelfstandige causale invloed worden niet vastgesteld.
 
-Voor die derde deelvraag is een lokale instralingsmeting alleen bruikbaar als de meetgrootheid, eenheid, tijdsdekking en kalibratie voldoende zijn vastgesteld en de meting op de paneelmetingen kan worden afgestemd. In de huidige analyse is geen dergelijke gevalideerde variabele opgenomen. Er wordt daarom geen gecorrigeerde helling gerapporteerd en er wordt niet geconcludeerd dat correctie voor tijdstip of instraling al is uitgevoerd. Dit onderdeel blijft open voor een volgende analyse.
+Een lokale instralingsmeting kan pas in een gecorrigeerd fysisch model worden opgenomen wanneer meetgrootheid, eenheid, kalibratie, oriëntatie en tijdsdekking voldoende zijn vastgelegd en de waarden op de paneelmetingen kunnen worden afgestemd. In de huidige analyse is geen gevalideerde instralingsvariabele opgenomen. Ook ontbreekt een gevalideerde windreeks. Er wordt daarom geen gecorrigeerde regressiehelling gerapporteerd.
 
 \subsection{Onzekerheidsbepaling}
 
 Voor iedere regressiehelling is een 95\%-dagblok-bootstrapinterval berekend. Daarbij zijn volledige meetdagen 2.000 keer met teruglegging getrokken en is de helling per trekking opnieuw geschat. Door dagen als blokken te trekken, blijven waarnemingen binnen dezelfde dag bij elkaar. De intervallen beschrijven de variatie tussen de beschikbare meetdagen onder deze analysemethode; zij bevatten geen afzonderlijke kalibratie- of instrumentele onzekerheid.
 
-\section{Datakwaliteit en aannames}
+\section{Datakwaliteit en modelaannames}
 
-De paneeltemperatuurkanalen zijn per paneelnummer aan het bijbehorende PV-label gekoppeld. De twee tagperioden overlappen niet. Een eventuele offset tussen de tags kan daardoor niet met gelijktijdige metingen worden gecontroleerd. De analyse behandelt de tags als metingen van de beoogde paneelgrootheid, maar houdt deze niet-overlappende perioden als beperking aan.
+De paneeltemperatuurkanalen zijn per paneelnummer aan het beoogde PV-label gekoppeld. Doordat de hoofd- en alternatieve Pt100-tags niet overlappen, kan een sensoroffset niet worden vastgesteld. Dit beperkt vooral de interpretatie van verschillen tussen perioden. De PV8-reeks bevat waarden van ongeveer \(-10{,}1\) tot \(97{,}4\,^\circ\mathrm{C}\); deze waarden vereisen controle van sensor, bedrading, fysieke positie en kanaaltoewijzing voordat de reeks fysisch wordt geïnterpreteerd.
 
-De PV8-temperatuurreeks bevat waarden van ongeveer \(-10{,}1\) tot \(97{,}4\,^\circ\mathrm{C}\). Deze uitersten zijn aanleiding voor sensor- en kanaalcontrole. De uitkomst voor PV8 wordt daarom wel gerapporteerd, maar niet als betrouwbare fysische paneelrespons geïnterpreteerd. Ook voor de andere panelen zijn de regressiehellingen afzonderlijke beschrijvingen; ze vormen geen ranglijst van moduleprestaties.
+De 314 uurparen per paneel zijn geclusterd in 15 meetdagen. Uurmetingen binnen dezelfde dag delen weersomstandigheden en kunnen temporeel afhankelijk zijn. De dagblok-bootstrap houdt de clustering binnen een dag bij de intervalberekening, maar corrigeert niet voor alle vormen van seriële afhankelijkheid en kan met 15 blokken geen brede populatie-onzekerheid vaststellen.
 
-De 314 uurparen per paneel zijn geen 314 onafhankelijke meetdagen. Waarnemingen binnen een dag kunnen op elkaar lijken. Daarom zijn de onzekerheidsintervallen per meetdag gebootstrapt. Er zijn slechts 15 meetdagen beschikbaar, zodat de intervallen voorzichtig moeten worden geïnterpreteerd. Omdat instraling en wind niet in het ongecorrigeerde regressiemodel zijn meegenomen, kan deze analyse de zelfstandige bijdrage van de buitenluchttemperatuur niet isoleren. De resultaten beschrijven samenhang en bewijzen geen causaliteit.
+De beschikbare EDA beoordeelt de richting van de samenhang en de gevoeligheid voor daggemiddelden. Zij bevestigt geen lineair regressiemodel. Normaliteit en variantiepatronen van residuen, invloedrijke waarnemingen, tijdstipafhankelijkheid en gevoeligheid voor de gekozen selectie zijn niet systematisch getest. Instraling en wind ontbreken als gevalideerde modelvariabelen. Deze aannames gelden daarom als onbeoordeeld, niet als bevestigd.
 
 \section{Resultaten}
 
