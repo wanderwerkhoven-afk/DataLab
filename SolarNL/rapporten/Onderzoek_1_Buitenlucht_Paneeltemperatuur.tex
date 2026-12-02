@@ -13,7 +13,7 @@
 \geometry{margin=2.7cm}
 \onehalfspacing
 
-\title{De relatie tussen buitenluchttemperatuur en paneeltemperatuur}
+\title{Buitenluchttemperatuur en paneeltemperatuur\\\large Een paneelspecifieke en daggecentreerde analyse van veldmetingen}
 \author{Onderzoek aan het Solar Field van AMOLF \\ In samenwerking met AMOLF en SolarNL}
 \date{}
 
@@ -36,17 +36,15 @@ Dat samenspel is relevant wanneer de temperatuur van zonnepanelen wordt onderzoc
 
 \subsection{Onderzoekscontext}
 
-Dit onderzoek richt zich op de relatie tussen de buitenluchttemperatuur en de temperatuur van zonnepanelen. De gegevens zijn afkomstig van acht zonnepanelen op het Solar Field van AMOLF op Science Park 104 in Amsterdam. Het onderzoek wordt uitgevoerd in samenwerking met AMOLF en SolarNL. De meetopstelling registreert onder andere de buitenluchttemperatuur en de temperaturen van de zonnepanelen.
+Dit onderzoek analyseert temperatuurmetingen van acht zonnepanelen op het Solar Field van AMOLF, Science Park 104 in Amsterdam. De meetopstelling registreert de buitenluchttemperatuur met een PVMET500-kanaal en de lokale paneeltemperatuur met Pt100-kanalen. De meetreeks bevat twee niet-aaneengesloten perioden en 15 meetdagen.
 
-De centrale vraag is of de paneeltemperatuur verandert wanneer de buitenluchttemperatuur verandert. Die vraag lijkt eenvoudig, maar de interpretatie vraagt aandacht. Een paneel kan bijvoorbeeld warmer worden doordat de buitenlucht warmer wordt, maar ook doordat het meer zonnestraling ontvangt of minder warmte aan de omgeving afgeeft. Als meerdere omstandigheden tegelijk veranderen, kan een waargenomen verband tussen buiten- en paneeltemperatuur dus niet zonder meer aan de buitenluchttemperatuur alleen worden toegeschreven.
-
-Daarom wordt in dit onderzoek eerst de samenhang tussen beide temperaturen per paneel beschreven. Vervolgens wordt onderzocht of die samenhang zichtbaar blijft wanneer rekening wordt gehouden met het tijdstip en, waar beschikbaar, een lokale meting die als indicatie voor instraling kan dienen. Zo wordt duidelijker wat de gegevens wel ondersteunen en waar de invloed van andere omstandigheden onzeker blijft.
+De fysische relatie is niet rechtstreeks af te leiden uit een gepoolde correlatie. Instraling, wind, tijdstip en thermische opslag kunnen met de buitenluchttemperatuur meeveranderen. Daarom onderscheidt dit onderzoek de gepoolde samenhang over alle uurparen van de samenhang na dagcentrering. Deze vergelijking laat zien in hoeverre verschillen tussen meetdagen de ruwe relatie kleuren. De beschikbare lokale instralingsinformatie is niet als gevalideerde verklarende variabele in het regressiemodel opgenomen; causale of meteorologisch gecorrigeerde effecten vallen buiten de analyse.
 
 \subsection{Onderzoeksdoel}
 
-Het doel van dit deelonderzoek is om voor elk van de acht zonnepanelen te bepalen hoe sterk de paneeltemperatuur samenhangt met de buitenluchttemperatuur. De verandering wordt uitgedrukt als de geschatte verandering in paneeltemperatuur bij een stijging van \(1\,^\circ\mathrm{C}\) in buitenluchttemperatuur. De uitkomsten worden per paneel gerapporteerd, zodat verschillen tussen de paneellabels zichtbaar blijven.
+Het doel is per paneel de richting en sterkte van de samenhang tussen buitenlucht- en paneeltemperatuur te kwantificeren en te onderzoeken hoe gevoelig die samenhang is voor verschillen tussen meetdagen. Pearson- en Spearman-correlaties beschrijven de gepoolde associatie; lineaire regressie geeft de bijbehorende verandering in paneeltemperatuur per graad buitenluchttemperatuur. Een daggecentreerde analyse en dagcorrelaties vormen een aanvullende EDA om binnen-dag- en tussen-dagvariatie uit elkaar te houden.
 
-De analyse gebruikt correlatiecoëfficiënten om de richting en sterkte van de samenhang te beschrijven en regressie om de geschatte temperatuurverandering per graad te bepalen. Onzekerheidsintervallen geven aan hoe precies die schattingen zijn. De resultaten worden geïnterpreteerd als statistische verbanden in de meetreeks. Omdat de omstandigheden niet experimenteel afzonderlijk zijn veranderd, bewijst de analyse op zichzelf geen causaal effect van de buitenluchttemperatuur.
+De uitkomsten worden geïnterpreteerd als statistische associaties in de beschikbare meetreeks. Omdat de omstandigheden niet experimenteel afzonderlijk zijn veranderd en instraling en wind niet in het model zijn opgenomen, bewijst de analyse geen causaal effect van de buitenluchttemperatuur.
 
 \subsection{Onderzoeksvraag en deelvragen}
 
@@ -248,7 +246,9 @@ Ook de gemiddelde meetomstandigheden verschillen sterk tussen de twee perioden. 
 
 \subsection{Beantwoording van de onderzoeksvraag}
 
-In zeven van de acht paneelreeksen hangt een hogere gemeten buitenluchttemperatuur samen met een hogere gemeten paneeltemperatuur. De sterkte van die ruwe samenhang verschilt per paneel. Voor PV8 is de temperatuurreeks onvoldoende betrouwbaar om een inhoudelijke richting vast te stellen. Omdat de regressies niet corrigeren voor instraling, wind en tijdstip, laten de resultaten zien hoe de temperaturen in deze meetreeks samen veranderen, maar niet welk deel uitsluitend aan de buitenluchttemperatuur kan worden toegeschreven.
+De gepoolde relatie is positief voor PV1--PV7 en negatief voor PV8. Na dagcentrering is de correlatie voor alle acht panelen positief; de afzonderlijke dagcorrelatie is positief op 12 tot 15 van de 15 meetdagen. Voor PV8 verandert de gepoolde correlatie van \(-0{,}42\) naar \(0{,}46\) binnen dagen. De richting en sterkte van de samenhang hangen dus mede af van de vraag of verschillen tussen daggemiddelden worden meegenomen.
+
+De data ondersteunen een positieve binnen-dagassociatie voor de onderzochte meetreeks. Ze tonen niet welk deel daarvan zelfstandig door de buitenluchttemperatuur wordt veroorzaakt: instraling, wind en tijdstip zijn niet gecorrigeerd, sensorperioden overlappen niet en de PV8-waarden vragen om technische controle. Daarmee is de onderzoeksvraag beschrijvend beantwoord, met expliciete grenzen aan de fysische interpretatie.
 
 \section{Discussie}
 
