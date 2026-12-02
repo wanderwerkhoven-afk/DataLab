@@ -9,6 +9,7 @@
 \usepackage{setspace}
 \usepackage{csquotes}
 \usepackage[hidelinks]{hyperref}
+\usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{graphicx}
@@ -188,8 +189,8 @@ De meetopstelling is als een bestaande veldinstallatie onderzocht; voor dit vers
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[node distance=0.8cm, every node/.style={draw, rounded corners, align=center, minimum height=1.0cm, text width=2.4cm}, arr/.style={->, thick, color=solarblue}]
-\node (pv) {8 PV-modules\\Pt100-temperatuurkanalen};
+\begin{tikzpicture}[node distance=0.8cm, every node/.style={draw, rounded corners, align=center, minimum height=1.0cm, text width=2.9cm}, arr/.style={->, thick, color=solarblue}]
+\node (pv) {8 PV-modules\\Pt100\\temperatuurkanalen};
 \node[right=of pv] (logger) {Meetregistratie\\tijdstempels en tags};
 \node[right=of logger] (join) {Koppeling\\maximaal 2 min};
 \node[right=of join] (hour) {Uurgemiddelden\\314 paren per paneel};
