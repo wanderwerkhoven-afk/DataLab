@@ -19,7 +19,7 @@ footer{background:var(--navy);color:#c3d2d5;padding:24px 0;font-size:.84rem}.foo
 @media(max-width:1000px){.nav{align-items:flex-start;padding:13px 0;flex-wrap:wrap}.navlinks{width:100%;overflow:auto}.navbtn{white-space:nowrap}}
 @media(max-width:800px){.reference-list{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.result-grid{grid-template-columns:1fr}.hero-grid{grid-template-columns:1fr}.hero-side{border-left:0;border-top:1px solid #ffffff30;padding:18px 0 0}.grid-3{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.section-head{display:block}.section-head p{margin-top:12px}.navlinks{gap:1px}.navbtn{padding:9px 8px;font-size:.82rem}}
 @media(max-width:570px){.wrap{width:min(100% - 28px,1160px)}.nav{min-height:65px}.brand{font-size:1rem}.navlinks{overflow:auto;max-width:65vw}.navbtn{white-space:nowrap;font-size:.77rem}.hero{padding:54px 0 48px}.hero-actions .btn{flex:1}.grid-3,.grid-2{grid-template-columns:1fr}.section{padding:48px 0}.steps{grid-template-columns:1fr}.page-hero{padding:32px 0 28px}.content{padding-top:26px}}
-.report-body{line-height:1.78}.report-body h2,.report-body h3{margin:34px 0 12px;color:var(--navy);letter-spacing:-.02em}.report-body h2{font-size:1.45rem}.report-body h3{font-size:1.15rem}.report-body p{max-width:88ch;margin:12px 0}.report-body table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem}.report-body th,.report-body td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.report-body th{background:var(--teal-soft);color:var(--navy)}.report-body blockquote{border-left:3px solid var(--teal);padding:8px 16px;color:var(--muted);margin:16px 0}.report-body code{background:#edf2f1;padding:2px 5px;border-radius:4px}.report-visual-link{margin:28px 0}.navlinks{overflow:auto;max-width:calc(100vw - 240px)}@media(max-width:1000px){.navlinks{max-width:100%;flex-wrap:nowrap}}@media(max-width:570px){.navlinks{max-width:100%;overflow:auto}.report-body table{min-width:660px}}\n.result-split-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:8px auto 24px}.result-summary{padding:24px;border-top:4px solid var(--teal)}.result-summary:nth-child(2){border-top-color:var(--gold)}.result-summary h2{font-size:1.2rem;line-height:1.35;margin:8px 0 12px}.result-summary p{line-height:1.65}.result-summary strong{color:var(--navy)}@media(max-width:800px){.result-split-grid{grid-template-columns:1fr}}\n
+.report-body{line-height:1.78}.report-body h2,.report-body h3{margin:34px 0 12px;color:var(--navy);letter-spacing:-.02em}.report-body h2{font-size:1.45rem}.report-body h3{font-size:1.15rem}.report-body p{max-width:88ch;margin:12px 0}.report-body table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem}.report-body th,.report-body td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.report-body th{background:var(--teal-soft);color:var(--navy)}.report-body blockquote{border-left:3px solid var(--teal);padding:8px 16px;color:var(--muted);margin:16px 0}.report-body code{background:#edf2f1;padding:2px 5px;border-radius:4px}.report-visual-link{margin:28px 0}.navlinks{overflow:auto;max-width:calc(100vw - 240px)}@media(max-width:1000px){.navlinks{max-width:100%;flex-wrap:nowrap}}@media(max-width:570px){.navlinks{max-width:100%;overflow:auto}.report-body table{min-width:660px}}\n.eda-small-multiples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 28px}.eda-mini-chart{min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}.eda-mini-chart h3{margin:2px 6px;font-size:.95rem;color:var(--navy)}.eda-mini-chart .plot{height:300px}.result-split-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:8px auto 24px}.result-summary{padding:24px;border-top:4px solid var(--teal)}.result-summary:nth-child(2){border-top-color:var(--gold)}.result-summary h2{font-size:1.2rem;line-height:1.35;margin:8px 0 12px}.result-summary p{line-height:1.65}.result-summary strong{color:var(--navy)}@media(max-width:800px){.eda-small-multiples{grid-template-columns:1fr}.eda-mini-chart .plot{height:280px}.result-split-grid{grid-template-columns:1fr}}\n
 .study-selector{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
 .study-selector select{min-width:190px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--navy);padding:10px 34px 10px 12px;font:inherit;font-size:.88rem;letter-spacing:0;text-transform:none;cursor:pointer}
 .navlinks{flex:1 0 100%;width:100%;max-width:100%;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}
@@ -126,7 +126,26 @@ footer{background:var(--navy);color:#c3d2d5;padding:24px 0;font-size:.84rem}.foo
 <h2>5.1 Dataset en analyseeenheid</h2>
 <p>Deze exploratieve data-analyse gebruikt 314 complete uurparen per paneel, afkomstig uit 15 meetdagen in twee niet-aaneengesloten perioden: 23–28 oktober en 9–17 november 2026. Per uur zijn de buitenluchttemperatuur en de paneeltemperatuur gekoppeld. De buitenluchttemperatuur loopt in deze selectie van ongeveer 5,99 tot 20,49 °C. De resultaten hieronder zijn beschrijvend; de meeturen binnen een dag zijn niet onafhankelijk.</p>
 
-<h2>5.2 Verandert de relatie als we per meetdag vergelijken?</h2>
+<h2>5.2 Wanneer en hoeveel is er gemeten?</h2>
+<p>Deze figuur laat de meetdekking per kalenderdag en uur zien. Daarmee is te controleren of de dataset een volledige dagcyclus bevat en waar de onderbrekingen tussen meetperioden zitten. Elke stip is een geregistreerd uurpaar; lege plekken betekenen dat er voor dat tijdstip geen geselecteerd paar is.</p>
+<div id="edaCoveragePlot" role="img" aria-label="Meetdekking per datum en uur, op basis van de geselecteerde uurparen." style="width:100%;height:330px"></div>
+<h2>5.3 Hoe zijn de temperaturen verdeeld?</h2>
+<p>Boxplots vatten mediaan, spreiding en uitschieters per meetreeks samen. De buitenluchttemperatuur staat naast PV1–PV7; PV8 staat apart zodat de extreme waarden de schaal van de overige reeksen niet platdrukken. De boxplots zijn beschrijvend en combineren metingen uit beide niet-overlappende meetperioden.</p>
+<div class="grid-2"><div id="edaDistributionPlot" role="img" aria-label="Boxplots van buitenluchttemperatuur en paneeltemperatuur van PV1 tot en met PV7." style="width:100%;height:390px"></div><div id="edaPV8DistributionPlot" role="img" aria-label="Boxplot van de paneeltemperatuurmetingen van PV8 met volledige temperatuurschaal." style="width:100%;height:390px"></div></div>
+<p><strong>Interpretatie:</strong> de verdelingsfiguur helpt vaststellen welke panelen brede spreiding of uitschieters hebben. De grote PV8-spreiding moet eerst technisch worden verklaard; die mag niet worden gelezen als normale paneelvariatie.</p>
+<h2>5.4 Hoe veranderen de temperaturen door de tijd?</h2>
+<p>Per paneel vergelijken de tijdreeksen de gemeten paneeltemperatuur met de gelijktijdige buitenluchttemperatuur. Ze maken dagcycli, snelle veranderingen en mogelijke achterstand van de paneeltemperatuur zichtbaar. Deze figuren tonen temporele samenloop; door wisselende instraling en wind kan een eventuele vertraging hieruit niet als zelfstandig thermisch tijdsconstante worden geschat.</p>
+<div class="eda-small-multiples" id="edaTimeSeriesGrid"></div>
+<h2>5.5 Hoe ziet de relatie per paneel eruit?</h2>
+<p>De scatterplots tonen alle uurparen afzonderlijk, met dezelfde puntkleur voor alle metingen. De regressielijn vat de lineaire trend samen. De wolk, kromming, spreiding en extreme punten zijn minstens zo belangrijk als de helling: een hoge correlatie alleen bewijst geen lineair model en geen causaliteit.</p>
+<div class="eda-small-multiples" id="edaScatterGrid"></div>
+<h2>5.6 Hoe warm is het paneel ten opzichte van de buitenlucht?</h2>
+<p>Het temperatuurverschil (T_\mathrm{paneel}-T_\mathrm{buiten}) toont of een paneel doorgaans warmer of kouder meet dan de buitenlucht en hoe sterk dat verschil varieert. Deze vergelijking is nuttig voor het inspecteren van afwijkende meetreeksen, maar verschillen tussen niet-overlappende tagperioden kunnen ook sensoroffsets bevatten.</p>
+<div id="edaExcessPlot" role="img" aria-label="Verdeling per paneel van het temperatuurverschil tussen paneel en buitenlucht." style="width:100%;height:410px"></div>
+<h2>5.7 Is de relatie consistent op afzonderlijke dagen?</h2>
+<p>Elke stip is de Pearson-correlatie van één paneel op één meetdag. De verticale lijn markeert nul. De figuur laat zien of een gepoolde relatie door de meeste dagen wordt gedragen of juist door een klein aantal dagen wordt bepaald. Dagcorrelaties zijn bij weinig meeturen op een dag zelf ook onzeker en worden daarom als verkennend patroon gelezen.</p>
+<div id="edaDailyCorrPlot" role="img" aria-label="Pearson-correlatie per paneel en meetdag, met nulreferentielijn." style="width:100%;height:440px"></div>
+<h2>5.8 Verandert de relatie als we per meetdag vergelijken?</h2>
 <p>Naast de gewone Pearson-correlatie over alle uurparen is een binnen-dagcorrelatie berekend. Daarvoor is per meetdag eerst het daggemiddelde van beide temperaturen afgetrokken; vervolgens is de correlatie tussen de afwijkingen berekend. Zo wordt zichtbaar of hogere buitenluchttemperaturen binnen dezelfde dag samengaan met hogere paneeltemperaturen, los van verschillen in gemiddelde temperatuur tussen dagen.</p>
 <div id="edaCorrelationPlot" role="img" aria-label="Vergelijking per paneel van de gepoolde Pearson-correlatie met de correlatie na centreren per meetdag." style="width:100%;height:360px"></div>
 <div class="table-wrap"><table><thead><tr><th>Paneel</th><th>Gepoolde Pearson r</th><th>Binnen-dag r</th><th>Dagen met positieve r</th></tr></thead><tbody>
@@ -142,7 +161,7 @@ footer{background:var(--navy);color:#c3d2d5;padding:24px 0;font-size:.84rem}.foo
 <p><strong>Wat valt op?</strong> Voor PV2 en PV7 is de gepoolde correlatie duidelijk lager dan de correlatie binnen dagen. Bij PV8 draait het teken zelfs om: over alle uurparen is de correlatie −0,42, maar binnen dagen is die +0,46 en is de dagcorrelatie op 12 van de 15 dagen positief. Dit wijst erop dat verschillen tussen dagen of meetperioden de gepoolde relatie sterk beïnvloeden. Omdat de meetperioden niet overlappen, kan deze EDA niet vaststellen of dat bijvoorbeeld door een tag-offset, veranderde weersomstandigheden of een andere oorzaak komt.</p>
 <p>Voor PV1–PV7 is de richting van de samenhang overwegend positief: ook de dagcorrelatie is op 14 of 15 dagen positief. Dat ondersteunt de verwachte positieve <em>associatie</em> in deze meetreeks. Het bewijst geen zelfstandig causaal effect van de buitenluchttemperatuur.</p>
 
-<h2>5.3 Welke aannames worden ondersteund?</h2>
+<h2>5.9 Welke aannames worden ondersteund?</h2>
 <div class="table-wrap"><table><thead><tr><th>Aanname of verwachting</th><th>Wat laat de EDA zien?</th><th>Beoordeling</th></tr></thead><tbody>
 <tr><td>Positieve samenhang</td><td>Binnen-dag r is positief voor alle acht panelen; per paneel zijn 12–15 dagcorrelaties positief.</td><td>Descriptief ondersteund; PV8 blijft afwijkend in de gepoolde analyse.</td></tr>
 <tr><td>Een lineair verband</td><td>Pearson- en Spearman-correlaties beschrijven samenhang, maar vervangen geen inspectie van residuen of vergelijking met een niet-lineair model.</td><td>Nog niet vastgesteld.</td></tr>
@@ -151,10 +170,10 @@ footer{background:var(--navy);color:#c3d2d5;padding:24px 0;font-size:.84rem}.foo
 <tr><td>Geen verstoring door andere variabelen</td><td>Instraling en wind zijn niet opgenomen in deze vergelijking; meetdag en tijdstip kunnen ook samenhangen met beide temperaturen.</td><td>Niet onderbouwd; causaliteit kan niet worden geconcludeerd.</td></tr>
 </tbody></table></div>
 
-<h2>5.4 Datakwaliteit en uitschieters</h2>
+<h2>5.10 Datakwaliteit en uitschieters</h2>
 <p>Een enkele PVMET500-buitenluchttemperatuur boven 40 °C is als foutkandidaat niet meegenomen; de oorspronkelijke ruwe waarde is behouden. Paneel PV8 varieert van ongeveer −10,1 tot 97,4 °C. Deze waarden vragen om controle van sensor, bedrading, tag en kanaaltoewijzing. De PV8-reeks wordt daarom wel getoond, maar niet geïnterpreteerd als een betrouwbare fysieke paneelrespons.</p>
 
-<h2>5.5 Grenzen van deze EDA</h2>
+<h2>5.11 Grenzen van deze EDA</h2>
 <p>De meetreeks bevat slechts 15 dagen, verdeeld over twee perioden, en geen gevalideerde instralings- of windvariabele voor deze analyse. De binnen-dagcorrelatie corrigeert alleen voor verschillen in daggemiddelden; zij corrigeert niet voor tijdstip, instraling, wind of autocorrelatie binnen een dag. De positieve richting is dus een aanwijzing voor een verband in deze dataset. Een volgende stap is een residu- en niet-lineariteitscontrole, plus een model met gevalideerde weersvariabelen en een overlappende sensorperiode.</p>
 </article></div></section><section class="view" data-view="resultaten" id="resultaten"><div class="page-hero"><div class="wrap"><div class="crumb">SolarNL / Onderzoek <span data-study-number></span></div><div class="eyebrow" style="margin-top:14px">Hoofdstuk 6</div><h1 class="page-title">6. Resultaten</h1><p class="page-lead">Onderzoek 1 · De samenhang tussen buitenluchttemperatuur en paneeltemperatuur, per paneel.</p></div></div><div class="content wrap">
 <div id="studyOneResults">
@@ -214,18 +233,50 @@ window.initSolarNLEDA=function(){
   if(!target||target.dataset.ready==='true'||!window.Plotly)return;
   target.dataset.ready='true';
   const panels=['PV1','PV2','PV3','PV4','PV5','PV6','PV7','PV8'];
+  const common={paper_bgcolor:'#fff',plot_bgcolor:'#fff',font:{family:'Inter,system-ui,sans-serif',color:'#19384a'},margin:{l:55,r:18,t:24,b:58},hovermode:'closest'};
+  const config={responsive:true,displaylogo:false};
+  const dayMap={};
+  D.times.forEach((t,i)=>{const date=t.slice(0,10);if(!dayMap[date])dayMap[date]=[];dayMap[date].push(i)});
+  const dates=Object.keys(dayMap).sort();
+  const hours=D.times.map(t=>Number(t.slice(11,13)));
+  const axisDate={tickangle:-35,gridcolor:'#edf1f0',type:'category'};
+  Plotly.newPlot('edaCoveragePlot',[{type:'scatter',mode:'markers',x:D.times.map(t=>t.slice(0,10)),y:hours,name:'Geldig uurpaar',marker:{color:'#287a74',size:7,opacity:.78},customdata:D.times,hovertemplate:'%{customdata}<br>uurpaar beschikbaar<extra></extra>'}],{...common,margin:{l:55,r:18,t:15,b:85},xaxis:{...axisDate,title:'Datum'},yaxis:{title:'Uur (UTC)',dtick:2,range:[-0.5,23.5],gridcolor:'#edf1f0'},showlegend:false},{...config});
+  const box=(label,values)=>({type:'box',name:label,y:values,boxpoints:'outliers',marker:{color:'#287a74',size:5},line:{color:'#287a74'},fillcolor:'#dceeea',hovertemplate:label+'<br>%{y:.2f} °C<extra></extra>'});
+  Plotly.newPlot('edaDistributionPlot',[box('Buitenlucht',D.air),...panels.slice(0,7).map(p=>box(p,D.panels[p].y))],{...common,margin:{l:50,r:12,t:15,b:70},xaxis:{title:'Meetreeks',tickangle:-25},yaxis:{title:'Temperatuur (°C)',gridcolor:'#edf1f0'},showlegend:false},{...config});
+  Plotly.newPlot('edaPV8DistributionPlot',[box('PV8',D.panels.PV8.y)],{...common,margin:{l:50,r:15,t:15,b:60},xaxis:{title:'Meetreeks'},yaxis:{title:'Temperatuur (°C)',gridcolor:'#edf1f0'},showlegend:false},{...config});
+  const timeGrid=document.getElementById('edaTimeSeriesGrid'),scatterGrid=document.getElementById('edaScatterGrid');
+  panels.forEach((p,pi)=>{
+    const timeCard=document.createElement('div');timeCard.className='eda-mini-chart';timeCard.innerHTML='<h3>'+p+' · temperatuur door de tijd</h3><div class="plot" id="edaTime_'+p+'"></div>';timeGrid.appendChild(timeCard);
+    Plotly.newPlot('edaTime_'+p,[
+      {type:'scatter',mode:'lines',name:'Buitenlucht',x:D.times,y:D.air,line:{color:'#87949a',width:1.7},hovertemplate:'%{x}<br>Buitenlucht: %{y:.2f} °C<extra></extra>'},
+      {type:'scatter',mode:'lines+markers',name:'Paneel',x:D.times,y:D.panels[p].y,line:{color:'#287a74',width:1.8},marker:{color:'#287a74',size:3},hovertemplate:'%{x}<br>'+p+': %{y:.2f} °C<extra></extra>'}
+    ],{...common,margin:{l:45,r:8,t:8,b:48},showlegend:pi===0,legend:{orientation:'h',x:.5,xanchor:'center',y:1.18},xaxis:{...axisDate,title:'Datum'},yaxis:{title:'°C',gridcolor:'#edf1f0'},hovermode:'x'},config);
+    const scatterCard=document.createElement('div');scatterCard.className='eda-mini-chart';scatterCard.innerHTML='<h3>'+p+' · buitenlucht tegenover paneel</h3><div class="plot" id="edaScatter_'+p+'"></div>';scatterGrid.appendChild(scatterCard);
+    const x=D.air,y=D.panels[p].y;const fit=x.map(v=>D.panels[p].intercept+D.panels[p].slope*v);
+    Plotly.newPlot('edaScatter_'+p,[
+      {type:'scatter',mode:'markers',name:'Uurparen',x,y,marker:{color:'#287a74',size:6,opacity:.58},customdata:D.times,hovertemplate:'%{customdata}<br>Buitenlucht %{x:.2f} °C<br>Paneel %{y:.2f} °C<extra></extra>'},
+      {type:'scatter',mode:'lines',name:'Lineaire fit',x,y:fit,line:{color:'#c78d36',width:2.5},hoverinfo:'skip'}
+    ],{...common,margin:{l:48,r:8,t:8,b:50},showlegend:false,xaxis:{title:'Buitenlucht (°C)',gridcolor:'#edf1f0'},yaxis:{title:'Paneel (°C)',gridcolor:'#edf1f0'},annotations:[{xref:'paper',yref:'paper',x:.98,y:.98,xanchor:'right',yanchor:'top',text:'r = '+D.panels[p].pearson.toFixed(2),showarrow:false,font:{size:12,color:'#19384a'}}]},config);
+  });
+  Plotly.newPlot('edaExcessPlot',panels.map(p=>box(p,D.panels[p].y.map((v,i)=>v-D.air[i]))),{...common,margin:{l:55,r:16,t:15,b:65},xaxis:{title:'Paneel',tickangle:-20},yaxis:{title:'Paneel − buitenlucht (°C)',gridcolor:'#edf1f0',zeroline:true,zerolinecolor:'#87949a'},showlegend:false},{...config});
+  const dayCorr=[];
+  panels.forEach(p=>dates.forEach(d=>{
+    const ids=dayMap[d],xs=ids.map(i=>D.air[i]),ys=ids.map(i=>D.panels[p].y[i]);
+    const mx=xs.reduce((a,b)=>a+b,0)/xs.length,my=ys.reduce((a,b)=>a+b,0)/ys.length;
+    const cov=xs.reduce((a,x,i)=>a+(x-mx)*(ys[i]-my),0),vx=xs.reduce((a,x)=>a+(x-mx)**2,0),vy=ys.reduce((a,y)=>a+(y-my)**2,0);
+    const corr=vx&&vy?cov/Math.sqrt(vx*vy):null;
+    if(corr!==null)dayCorr.push({p,d,corr,n:ids.length});
+  }));
+  Plotly.newPlot('edaDailyCorrPlot',[{type:'scatter',mode:'markers',x:dayCorr.map(o=>o.corr),y:dayCorr.map(o=>o.p),customdata:dayCorr.map(o=>[o.d,o.n]),marker:{color:'#287a74',size:8,opacity:.72},hovertemplate:'%{y} · %{customdata[0]}<br>dagcorrelatie r = %{x:.2f}<br>n = %{customdata[1]} uurparen<extra></extra>'}],{...common,margin:{l:65,r:18,t:15,b:55},xaxis:{title:'Pearson-correlatie per dag',range:[-1,1],dtick:.5,gridcolor:'#edf1f0',zeroline:true,zerolinecolor:'#87949a'},yaxis:{title:'Paneel',categoryorder:'array',categoryarray:panels,autorange:'reversed'},showlegend:false},{...config});
   Plotly.newPlot(target,[
     {type:'scatter',mode:'lines+markers',name:'Alle uurparen',x:panels,y:[0.83,0.36,0.72,0.68,0.77,0.72,0.54,-0.42],line:{color:'#9aa8ad',width:2},marker:{color:'#9aa8ad',size:8},hovertemplate:'%{x}<br>Gepoolde r = %{y:.2f}<extra></extra>'},
     {type:'scatter',mode:'lines+markers',name:'Binnen-dag',x:panels,y:[0.83,0.74,0.72,0.73,0.77,0.75,0.73,0.46],line:{color:'#287a74',width:2.5},marker:{color:'#287a74',size:9},hovertemplate:'%{x}<br>Binnen-dag r = %{y:.2f}<extra></extra>'}
   ],{
-    paper_bgcolor:'#fff',plot_bgcolor:'#fff',
-    font:{family:'Inter,system-ui,sans-serif',color:'#19384a'},
-    margin:{l:55,r:20,t:24,b:55},height:360,
+    ...common,margin:{l:55,r:20,t:24,b:55},height:360,
     xaxis:{title:'Paneel',showgrid:false},
     yaxis:{title:'Pearson-correlatie r',range:[-0.6,1],dtick:0.2,gridcolor:'#e6eceb',zeroline:true,zerolinecolor:'#9aa8ad'},
-    legend:{orientation:'h',x:.5,xanchor:'center',y:1.16},
-    hovermode:'x unified'
-  },{responsive:true,displaylogo:false});
+    legend:{orientation:'h',x:.5,xanchor:'center',y:1.16},hovermode:'x unified'
+  },config);
 };
 </script>
 <script>
