@@ -123,10 +123,40 @@ footer{background:var(--navy);color:#c3d2d5;padding:24px 0;font-size:.84rem}.foo
 <div class="formula">T<sub>m,i</sub> = β<sub>0</sub> + β<sub>1</sub>T<sub>a,i</sub> + ε<sub>i</sub></div>
 <p>Per paneel is een eigen lineaire regressie geschat. β<sub>1</sub> is de ongecorrigeerde gemiddelde verandering in paneeltemperatuur per 1 °C verschil in buitenluchttemperatuur. Instraling, wind en tijdstip zijn niet als verklarende variabelen opgenomen; de helling is daarom geen zelfstandig causaal effect.</p>
 <h2>4.3 Onzekerheid</h2><p>Voor iedere regressiehelling is een 95%-dagblok-bootstrapinterval berekend. Daarbij zijn volledige meetdagen 2.000 keer met teruglegging getrokken en is de helling per trekking opnieuw geschat. Zo blijven waarnemingen binnen dezelfde dag bij elkaar. De intervallen beschrijven variatie tussen de beschikbare meetdagen; zij bevatten geen afzonderlijke sensorcalibratie- of instrumentele onzekerheid [6].</p></article></div></section><section class="view" data-view="data-analyse" id="data-analyse"><div class="page-hero"><div class="wrap"><div class="crumb">SolarNL / Onderzoek <span data-study-number></span></div><div class="eyebrow" style="margin-top:14px">Hoofdstuk 5</div><h1 class="page-title">5. Datakwaliteit en aannames</h1><p class="page-lead">Welke meetreeksen zijn gebruikt, welke controles zijn uitgevoerd en waar de interpretatie grenzen heeft.</p></div></div><div class="content wrap"><article class="prose report-body">
-<h2>5.1 Koppeling van de temperatuurkanalen</h2><p>De paneeltemperatuurkanalen zijn per paneelnummer aan het bijbehorende PV-label gekoppeld. Hoofd- en alternatieve tags overlappen niet in de tijd. Een mogelijke offset tussen die tags kan daarom niet met gelijktijdige metingen worden gecontroleerd. De analyse behandelt beide tags als metingen van de beoogde paneelgrootheid, maar houdt de twee afzonderlijke meetperioden als beperking aan.</p>
-<h2>5.2 Uitschieters en sensorcontrole</h2><p>Een enkele PVMET500-buitenluchttemperatuur boven 40 °C is als foutkandidaat niet meegenomen in de analyse. De PV8-paneeltemperatuur varieert van ongeveer −10,1 tot 97,4 °C. Deze uitersten vragen om controle van sensor, bedrading, tag en kanaaltoewijzing. De PV8-resultaten worden daarom wel transparant getoond, maar niet geïnterpreteerd als betrouwbare fysische paneelrespons.</p>
-<h2>5.3 Afhankelijkheid en onzekerheid</h2><p>De 314 uurparen per paneel zijn geen 314 onafhankelijke meetdagen. Waarnemingen binnen een dag kunnen op elkaar lijken. Daarom zijn volledige dagen als blokken gebootstrapt. Er zijn slechts 15 meetdagen beschikbaar, zodat de intervallen voorzichtig moeten worden geïnterpreteerd. De onzekerheidsintervallen beschrijven steekproefvariatie tussen meetdagen, niet de volledige metrologische onzekerheid van de Pt100- en PVMET500-sensoren; kalibratiecertificaten, sensorresoluties en montagegegevens zijn niet beschikbaar.</p>
-<h2>5.4 Reikwijdte van de conclusie</h2><p>De analyse beschrijft de meetperiode van 23 oktober tot en met 17 november 2026. Doordat de regressies niet corrigeren voor instraling, wind en tijdstip, kan de zelfstandige bijdrage van de buitenluchttemperatuur niet worden geïsoleerd. De uitkomsten zijn associaties in de beschikbare meetreeks en bewijzen geen causaliteit. De paneelhellingen worden daarom niet als ranglijst van moduleprestaties gebruikt.</p></article></div></section><section class="view" data-view="resultaten" id="resultaten"><div class="page-hero"><div class="wrap"><div class="crumb">SolarNL / Onderzoek <span data-study-number></span></div><div class="eyebrow" style="margin-top:14px">Hoofdstuk 6</div><h1 class="page-title">6. Resultaten</h1><p class="page-lead">Onderzoek 1 · De samenhang tussen buitenluchttemperatuur en paneeltemperatuur, per paneel.</p></div></div><div class="content wrap">
+<h2>5.1 Dataset en analyseeenheid</h2>
+<p>Deze exploratieve data-analyse gebruikt 314 complete uurparen per paneel, afkomstig uit 15 meetdagen in twee niet-aaneengesloten perioden: 23–28 oktober en 9–17 november 2026. Per uur zijn de buitenluchttemperatuur en de paneeltemperatuur gekoppeld. De buitenluchttemperatuur loopt in deze selectie van ongeveer 5,99 tot 20,49 °C. De resultaten hieronder zijn beschrijvend; de meeturen binnen een dag zijn niet onafhankelijk.</p>
+
+<h2>5.2 Verandert de relatie als we per meetdag vergelijken?</h2>
+<p>Naast de gewone Pearson-correlatie over alle uurparen is een binnen-dagcorrelatie berekend. Daarvoor is per meetdag eerst het daggemiddelde van beide temperaturen afgetrokken; vervolgens is de correlatie tussen de afwijkingen berekend. Zo wordt zichtbaar of hogere buitenluchttemperaturen binnen dezelfde dag samengaan met hogere paneeltemperaturen, los van verschillen in gemiddelde temperatuur tussen dagen.</p>
+<div id="edaCorrelationPlot" role="img" aria-label="Vergelijking per paneel van de gepoolde Pearson-correlatie met de correlatie na centreren per meetdag." style="width:100%;height:360px"></div>
+<div class="table-wrap"><table><thead><tr><th>Paneel</th><th>Pooled Pearson r</th><th>Binnen-dag r</th><th>Dagen met positieve r</th></tr></thead><tbody>
+<tr><td>PV1</td><td>0,83</td><td>0,83</td><td>15/15</td></tr>
+<tr><td>PV2</td><td>0,36</td><td>0,74</td><td>15/15</td></tr>
+<tr><td>PV3</td><td>0,72</td><td>0,72</td><td>14/15</td></tr>
+<tr><td>PV4</td><td>0,68</td><td>0,73</td><td>14/15</td></tr>
+<tr><td>PV5</td><td>0,77</td><td>0,77</td><td>14/15</td></tr>
+<tr><td>PV6</td><td>0,72</td><td>0,75</td><td>14/15</td></tr>
+<tr><td>PV7</td><td>0,54</td><td>0,73</td><td>15/15</td></tr>
+<tr><td>PV8</td><td>−0,42</td><td>0,46</td><td>12/15</td></tr>
+</tbody></table></div>
+<p><strong>Wat valt op?</strong> Voor PV2 en PV7 is de gepoolde correlatie duidelijk lager dan de correlatie binnen dagen. Bij PV8 draait het teken zelfs om: over alle uurparen is de correlatie −0,42, maar binnen dagen is die +0,46 en is de dagcorrelatie op 12 van de 15 dagen positief. Dit wijst erop dat verschillen tussen dagen of meetperioden de gepoolde relatie sterk beïnvloeden. Omdat de meetperioden niet overlappen, kan deze EDA niet vaststellen of dat bijvoorbeeld door een tag-offset, veranderde weersomstandigheden of een andere oorzaak komt.</p>
+<p>Voor PV1–PV7 is de richting van de samenhang overwegend positief: ook de dagcorrelatie is op 14 of 15 dagen positief. Dat ondersteunt de verwachte positieve <em>associatie</em> in deze meetreeks. Het bewijst geen zelfstandig causaal effect van de buitenluchttemperatuur.</p>
+
+<h2>5.3 Welke aannames worden ondersteund?</h2>
+<div class="table-wrap"><table><thead><tr><th>Aanname of verwachting</th><th>Wat laat de EDA zien?</th><th>Beoordeling</th></tr></thead><tbody>
+<tr><td>Positieve samenhang</td><td>Binnen-dag r is positief voor alle acht panelen; per paneel zijn 12–15 dagcorrelaties positief.</td><td>Descriptief ondersteund; PV8 blijft afwijkend in de gepoolde analyse.</td></tr>
+<tr><td>Een lineair verband</td><td>Pearson- en Spearman-correlaties beschrijven samenhang, maar vervangen geen inspectie van residuen of vergelijking met een niet-lineair model.</td><td>Nog niet vastgesteld.</td></tr>
+<tr><td>Onafhankelijke meetfouten</td><td>Uurmetingen zijn gegroepeerd binnen 15 meetdagen en kunnen binnen een dag op elkaar lijken.</td><td>Niet aannemen; daarom is onzekerheid per dag gebootstrapt.</td></tr>
+<tr><td>Vergelijkbare sensorkanalen</td><td>De tagperioden overlappen niet; een mogelijke offset kan niet rechtstreeks worden geschat. PV8 verandert bovendien van negatieve gepoolde naar positieve binnen-dagrelatie.</td><td>Niet gecontroleerd; eerst sensorkanaal en tagmapping valideren.</td></tr>
+<tr><td>Geen verstoring door andere variabelen</td><td>Instraling en wind zijn niet opgenomen in deze vergelijking; meetdag en tijdstip kunnen ook samenhangen met beide temperaturen.</td><td>Niet onderbouwd; causaliteit kan niet worden geconcludeerd.</td></tr>
+</tbody></table></div>
+
+<h2>5.4 Datakwaliteit en uitschieters</h2>
+<p>Een enkele PVMET500-buitenluchttemperatuur boven 40 °C is als foutkandidaat niet meegenomen; de oorspronkelijke ruwe waarde is behouden. Paneel PV8 varieert van ongeveer −10,1 tot 97,4 °C. Deze waarden vragen om controle van sensor, bedrading, tag en kanaaltoewijzing. De PV8-reeks wordt daarom wel getoond, maar niet geïnterpreteerd als een betrouwbare fysieke paneelrespons.</p>
+
+<h2>5.5 Grenzen van deze EDA</h2>
+<p>De meetreeks bevat slechts 15 dagen, verdeeld over twee perioden, en geen gevalideerde instralings- of windvariabele voor deze analyse. De binnen-dagcorrelatie corrigeert alleen voor verschillen in daggemiddelden; zij corrigeert niet voor tijdstip, instraling, wind of autocorrelatie binnen een dag. De positieve richting is dus een aanwijzing voor een verband in deze dataset. Een volgende stap is een residu- en niet-lineariteitscontrole, plus een model met gevalideerde weersvariabelen en een overlappende sensorperiode.</p>
+</article></div></section><section class="view" data-view="resultaten" id="resultaten"><div class="page-hero"><div class="wrap"><div class="crumb">SolarNL / Onderzoek <span data-study-number></span></div><div class="eyebrow" style="margin-top:14px">Hoofdstuk 6</div><h1 class="page-title">6. Resultaten</h1><p class="page-lead">Onderzoek 1 · De samenhang tussen buitenluchttemperatuur en paneeltemperatuur, per paneel.</p></div></div><div class="content wrap">
 <div id="studyOneResults">
 <div style="padding:24px 28px;background:#e5f2ef;border:1px solid #c5dfd9;border-radius:15px;margin-bottom:24px"><div class="eyebrow">Hoofdbevinding</div><h2 style="margin:5px 0 8px">Zeven meetreeksen laten een positieve samenhang zien; PV8 is niet betrouwbaar te interpreteren.</h2><p style="margin:0">Voor PV1–PV7 gaan hogere buitenluchttemperaturen gemiddeld samen met hogere paneeltemperaturen. De ruwe correlatie varieert van <strong>r = 0.36 bij PV2</strong> tot <strong>r = 0.83 bij PV1</strong>. PV8 geeft een negatieve uitkomst, maar bevat paneeltemperaturen van -10.1 tot 97.4 °C en vraagt eerst om sensorcontrole.</p></div>
 <div class="card" style="padding:22px;margin-bottom:22px"><h2 style="margin-top:0">Buitenluchttemperatuur tegenover paneeltemperatuur</h2><p>Elk paneel heeft een eigen deelgrafiek. Alle meetpunten hebben dezelfde kleur; de regressielijn is apart weergegeven. Beweeg over een punt voor tijdstip, buitenluchttemperatuur, paneeltemperatuur en temperatuurverschil.</p><div id="tempCorrelationPlot" role="img" aria-label="Acht scatterplots van buitenluchttemperatuur tegenover paneeltemperatuur, punten in één kleur en per paneel een regressielijn." style="width:100%;height:720px"></div><p style="font-size:.92em;color:var(--muted);margin-bottom:0">De meetreeks bevat twee Pt100-tagperioden: 23–28 oktober en 9–17 november 2026. Tussen deze perioden ontbreekt paneeltemperatuurdata. Alle tijden zijn UTC.</p></div>
@@ -179,6 +209,26 @@ window.initSolarNLResults=function(){
 };
 </script>
 <script>
+window.initSolarNLEDA=function(){
+  const target=document.getElementById('edaCorrelationPlot');
+  if(!target||target.dataset.ready==='true'||!window.Plotly)return;
+  target.dataset.ready='true';
+  const panels=['PV1','PV2','PV3','PV4','PV5','PV6','PV7','PV8'];
+  Plotly.newPlot(target,[
+    {type:'scatter',mode:'lines+markers',name:'Alle uurparen',x:panels,y:[0.83,0.36,0.72,0.68,0.77,0.72,0.54,-0.42],line:{color:'#9aa8ad',width:2},marker:{color:'#9aa8ad',size:8},hovertemplate:'%{x}<br>Pooled r = %{y:.2f}<extra></extra>'},
+    {type:'scatter',mode:'lines+markers',name:'Binnen-dag',x:panels,y:[0.83,0.74,0.72,0.73,0.77,0.75,0.73,0.46],line:{color:'#287a74',width:2.5},marker:{color:'#287a74',size:9},hovertemplate:'%{x}<br>Binnen-dag r = %{y:.2f}<extra></extra>'}
+  ],{
+    paper_bgcolor:'#fff',plot_bgcolor:'#fff',
+    font:{family:'Inter,system-ui,sans-serif',color:'#19384a'},
+    margin:{l:55,r:20,t:24,b:55},height:360,
+    xaxis:{title:'Paneel',showgrid:false},
+    yaxis:{title:'Pearson-correlatie r',range:[-0.6,1],dtick:0.2,gridcolor:'#e6eceb',zeroline:true,zerolinecolor:'#9aa8ad'},
+    legend:{orientation:'h',x:.5,xanchor:'center',y:1.16},
+    hovermode:'x unified'
+  },{responsive:true,displaylogo:false});
+};
+</script>
+<script>
 (()=> {
   const views=[...document.querySelectorAll('[data-view]')];
   const nav=document.getElementById('pageNavigation');
@@ -197,7 +247,7 @@ window.initSolarNLResults=function(){
     navButtons.forEach(b=>{if(b.dataset.route===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
     document.querySelectorAll('[data-study-number]').forEach(el=>el.textContent=study||'—');
     const oneResults=document.getElementById('studyOneResults'), otherResults=document.getElementById('otherStudyResults');
-    if(page==='resultaten'){if(oneResults)oneResults.hidden=study!=='1';if(otherResults)otherResults.hidden=study==='1';if(study==='1')setTimeout(()=>{if(window.initSolarNLResults)window.initSolarNLResults();else if(window.Plotly&&document.getElementById('tempCorrelationPlot'))Plotly.Plots.resize('tempCorrelationPlot')},60)}
+    if(page==='resultaten'){if(oneResults)oneResults.hidden=study!=='1';if(otherResults)otherResults.hidden=study==='1';if(study==='1')setTimeout(()=>{if(window.initSolarNLResults)window.initSolarNLResults();else if(window.Plotly&&document.getElementById('tempCorrelationPlot'))Plotly.Plots.resize('tempCorrelationPlot')},60)}if(page==='data-analyse'&&study==='1')setTimeout(()=>{if(window.initSolarNLEDA)window.initSolarNLEDA()},60);
     document.title=(study?'Onderzoek '+study+' · ':'')+(titles[page]||'SolarNL')+' | DataLab';
     window.scrollTo({top:0,behavior:'smooth'});
   }
