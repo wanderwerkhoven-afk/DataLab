@@ -171,39 +171,39 @@ Er wordt geen formele nulhypothesetoets uitgevoerd. De regressiehellingen en dag
 
 \section{Methode}
 
-De meetopstelling is als een bestaande veldinstallatie onderzocht; voor dit verslag is geen nieuwe experimentele montage uitgevoerd. Daarom beschrijft figuur~\\ref{fig:datastroom} de herkomst en verwerking van de meetgegevens, niet de fysieke bedrading of positie van de sensoren. Die installatiegegevens waren niet beschikbaar in de geraadpleegde projectbestanden.
+De meetopstelling is als een bestaande veldinstallatie onderzocht; voor dit verslag is geen nieuwe experimentele montage uitgevoerd. Daarom beschrijft figuur~\ref{fig:datastroom} de herkomst en verwerking van de meetgegevens, niet de fysieke bedrading of positie van de sensoren. Die installatiegegevens waren niet beschikbaar in de geraadpleegde projectbestanden.
 
-\\begin{figure}[htbp]
-\\centering
-\\begin{tikzpicture}[node distance=1.5cm, every node/.style={draw, rounded corners, align=center, minimum height=1.0cm, text width=3.0cm}, arr/.style={->, thick, color=solarblue}]
-\\node (pv) {8 PV-modules\\\\Pt100-temperatuurkanalen};
-\\node[right=of pv] (logger) {Meetregistratie\\\\tijdstempels en tags};
-\\node[right=of logger] (join) {Koppeling\\\\maximaal 2 min};
-\\node[right=of join] (hour) {Uurgemiddelden\\\\314 paren per paneel};
-\\draw[arr] (pv) -- (logger); \\draw[arr] (logger) -- (join); \\draw[arr] (join) -- (hour);
-\\end{tikzpicture}
-\\caption{Schematische gegevensstroom van de gebruikte temperatuurmetingen. De figuur geeft geen fysieke sensorpositie of bedradingsschema weer.}
-\\label{fig:datastroom}
-\\end{figure}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=1.5cm, every node/.style={draw, rounded corners, align=center, minimum height=1.0cm, text width=3.0cm}, arr/.style={->, thick, color=solarblue}]
+\node (pv) {8 PV-modules\\\\Pt100-temperatuurkanalen};
+\node[right=of pv] (logger) {Meetregistratie\\\\tijdstempels en tags};
+\node[right=of logger] (join) {Koppeling\\\\maximaal 2 min};
+\node[right=of join] (hour) {Uurgemiddelden\\\\314 paren per paneel};
+\draw[arr] (pv) -- (logger); \draw[arr] (logger) -- (join); \draw[arr] (join) -- (hour);
+\end{tikzpicture}
+\caption{Schematische gegevensstroom van de gebruikte temperatuurmetingen. De figuur geeft geen fysieke sensorpositie of bedradingsschema weer.}
+\label{fig:datastroom}
+\end{figure}
 
-\\subsection{Meetapparatuur en herleidbaarheid}
-Tabel~\\ref{tab:apparatuur} vermeldt de apparatuur en gegevensbronnen voor zover deze uit de beschikbare meetdocumentatie konden worden vastgesteld. Ontbrekende typenummers en leveranciers zijn bewust niet ingevuld; deze informatie moet vóór definitieve inlevering aan de hand van de installatie of het logboek worden aangevuld.
+\subsection{Meetapparatuur en herleidbaarheid}
+Tabel~\ref{tab:apparatuur} vermeldt de apparatuur en gegevensbronnen voor zover deze uit de beschikbare meetdocumentatie konden worden vastgesteld. Ontbrekende typenummers en leveranciers zijn bewust niet ingevuld; deze informatie moet vóór definitieve inlevering aan de hand van de installatie of het logboek worden aangevuld.
 
-\\begin{table}[htbp]
-\\centering
-\\caption{Meetapparatuur en herleidbaarheid van de gebruikte kanalen.}
-\\label{tab:apparatuur}
+\begin{table}[htbp]
+\centering
+\caption{Meetapparatuur en herleidbaarheid van de gebruikte kanalen.}
+\label{tab:apparatuur}
 \\small
-\\begin{tabularx}{\\textwidth}{l l X X}
-\\toprule
+\begin{tabularx}{\textwidth}{l l X X}
+\toprule
 Grootheid & Kanaal / type & Fabrikant of bron & Beschikbare specificatie \\\\
-\\midrule
+\midrule
 Paneeltemperatuur & Pt100 per PV-label & Niet vastgelegd in de projectdocumentatie & Sensorpositie, elementtype en kalibratiecertificaat ontbreken \\\\
 Buitenluchttemperatuur & PVMET500 & RainWise (productfamilie) & Exacte configuratie, serienummer en kalibratiestatus niet vastgelegd \\\\
 Tijdregistratie & InfluxDB-export & Solar Field meetregistratie & Export bevat tijdstempels en tags; logger- en firmwaretype niet vastgelegd \\\\
-\\bottomrule
-\\end{tabularx}
-\\end{table}
+\bottomrule
+\end{tabularx}
+\end{table}
 
 De analysemethode volgt rechtstreeks uit de onderzoeksvraag. De gepoolde correlatie beschrijft de totale associatie in de geselecteerde metingen; dagcentrering onderzoekt of deze associatie overeind blijft wanneer stabiele verschillen tussen dagen worden verwijderd. De twee uitkomsten beantwoorden dus verschillende onderdelen van de vraag en worden naast elkaar geïnterpreteerd, niet als concurrerende schattingen van één universele natuurkundige constante.
 
@@ -246,7 +246,7 @@ Een lokale instralingsmeting kan pas in een gecorrigeerd fysisch model worden op
 \subsection{Tijdstipgecorrigeerde gevoeligheidsanalyse}
 Naast dagcentrering is een aanvullende regressie berekend waarin de gemiddelde dagtijd wordt vastgehouden. Per UTC-uur is het gemiddelde van buitenlucht- en paneeltemperatuur afgetrokken; de helling tussen de resterende afwijkingen is de uurgecorrigeerde associatie. Dit controleert voor systematische verschillen tussen uren van de dag, maar niet voor instraling, wind, seizoen of sensoroffset. Het model kan daarom niet als volledige meteorologische correctie worden geïnterpreteerd.
 
-\\subsection{Onzekerheidsbepaling}
+\subsection{Onzekerheidsbepaling}
 
 Voor iedere regressiehelling is een 95\%-dagblok-bootstrapinterval berekend. Daarbij zijn volledige meetdagen 2.000 keer met teruglegging getrokken en is de helling per trekking opnieuw geschat. Door dagen als blokken te trekken, blijven waarnemingen binnen dezelfde dag bij elkaar. De intervallen beschrijven de variatie tussen de beschikbare meetdagen onder deze analysemethode; zij bevatten geen afzonderlijke kalibratie- of instrumentele onzekerheid.
 
@@ -291,20 +291,20 @@ PV8 heeft een negatieve correlatie en regressiehelling. Omdat de meetreeks extre
 
 \subsection{Gepoolde en binnen-dagrelaties}
 
-Figuur~\\ref{fig:correlation-compare} maakt de verschuiving tussen beide niveaus direct zichtbaar. De correlatie is een schaalvrije beschrijving van lineaire samenhang; verschillen in correlatie zijn niet hetzelfde als verschillen in fysische gevoeligheid.
+Figuur~\ref{fig:correlation-compare} maakt de verschuiving tussen beide niveaus direct zichtbaar. De correlatie is een schaalvrije beschrijving van lineaire samenhang; verschillen in correlatie zijn niet hetzelfde als verschillen in fysische gevoeligheid.
 
-\\begin{figure}[htbp]
-\\centering
-\\begin{tikzpicture}
-\\begin{axis}[xbar, bar width=5pt, width=0.88\\textwidth, height=8.2cm, xmin=-0.6, xmax=1.0, xlabel={Pearson-correlatie}, ylabel={Paneel}, symbolic y coords={PV8,PV7,PV6,PV5,PV4,PV3,PV2,PV1}, ytick=data, legend style={at={(0.5,-0.16)},anchor=north,legend columns=2}, xmajorgrids=true, grid style={gray!20}]
-\\addplot+[fill=solarlight,draw=solarlight] coordinates {(0.83,PV1)(0.36,PV2)(0.72,PV3)(0.68,PV4)(0.77,PV5)(0.72,PV6)(0.54,PV7)(-0.42,PV8)};
-\\addplot+[fill=solarblue,draw=solarblue] coordinates {(0.83,PV1)(0.74,PV2)(0.72,PV3)(0.73,PV4)(0.77,PV5)(0.75,PV6)(0.73,PV7)(0.46,PV8)};
-\\legend{Gepoold,Na dagcentrering}
-\\end{axis}
-\\end{tikzpicture}
-\\caption{Gepoolde en daggecentreerde Pearson-correlaties per paneel. Vooral PV2 en PV8 veranderen duidelijk; PV8 wisselt zelfs van teken.}
-\\label{fig:correlation-compare}
-\\end{figure}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar, bar width=5pt, width=0.88\textwidth, height=8.2cm, xmin=-0.6, xmax=1.0, xlabel={Pearson-correlatie}, ylabel={Paneel}, symbolic y coords={PV8,PV7,PV6,PV5,PV4,PV3,PV2,PV1}, ytick=data, legend style={at={(0.5,-0.16)},anchor=north,legend columns=2}, xmajorgrids=true, grid style={gray!20}]
+\addplot+[fill=solarlight,draw=solarlight] coordinates {(0.83,PV1)(0.36,PV2)(0.72,PV3)(0.68,PV4)(0.77,PV5)(0.72,PV6)(0.54,PV7)(-0.42,PV8)};
+\addplot+[fill=solarblue,draw=solarblue] coordinates {(0.83,PV1)(0.74,PV2)(0.72,PV3)(0.73,PV4)(0.77,PV5)(0.75,PV6)(0.73,PV7)(0.46,PV8)};
+\legend{Gepoold,Na dagcentrering}
+\end{axis}
+\end{tikzpicture}
+\caption{Gepoolde en daggecentreerde Pearson-correlaties per paneel. Vooral PV2 en PV8 veranderen duidelijk; PV8 wisselt zelfs van teken.}
+\label{fig:correlation-compare}
+\end{figure}
 
 Tabel~\ref{tab:within-day} vergelijkt de gepoolde Pearson-correlatie met de correlatie na dagcentrering. \(\beta_W\) is de helling tussen daggecentreerde temperatuurafwijkingen. De laatste kolom telt de dagen waarop de correlatie tussen buitenlucht- en paneeltemperatuur positief was.
 
@@ -334,17 +334,17 @@ Voor PV2 en PV7 is de gepoolde correlatie duidelijk lager dan de correlatie binn
 Ook de gemiddelde meetomstandigheden verschillen sterk tussen de twee perioden. In de eerste periode (23--28 oktober; 119 uurparen) is de gemiddelde buitenluchttemperatuur \(16{,}26\,^\circ\mathrm{C}\); in de tweede periode (9--17 november; 195 uurparen) is deze \(10{,}47\,^\circ\mathrm{C}\). Voor PV8 zijn de overeenkomstige paneelgemiddelden \(-4{,}15\,^\circ\mathrm{C}\) en \(18{,}03\,^\circ\mathrm{C}\). De dag- en periodestructuur beïnvloedt daarmee de gepoolde relatie. Omdat de sensorperioden niet overlappen, kan niet worden vastgesteld welk deel door weersomstandigheden en welk deel door kanaal- of sensorverschillen wordt veroorzaakt.
 
 \subsection{Uurgecorrigeerde regressie}
-Tabel~\\ref{tab:hour-adjusted} vergelijkt de ongecorrigeerde helling met de helling na correctie voor UTC-uur. De intervallen zijn verkregen door volledige meetdagen als blokken te resamplen (2.000 trekkingen; vaste seed 20261202). De bootstrap houdt de dagstructuur vast, maar de kleine hoeveelheid meetdagen beperkt de generaliseerbaarheid.
+Tabel~\ref{tab:hour-adjusted} vergelijkt de ongecorrigeerde helling met de helling na correctie voor UTC-uur. De intervallen zijn verkregen door volledige meetdagen als blokken te resamplen (2.000 trekkingen; vaste seed 20261202). De bootstrap houdt de dagstructuur vast, maar de kleine hoeveelheid meetdagen beperkt de generaliseerbaarheid.
 
-\\begin{table}[htbp]
-\\centering
-\\caption{Ongecorrigeerde en UTC-uurgecorrigeerde regressiehelling van paneeltemperatuur op buitenluchttemperatuur. BI: 95\\%-dagblok-bootstrapinterval.}
-\\label{tab:hour-adjusted}
+\begin{table}[htbp]
+\centering
+\caption{Ongecorrigeerde en UTC-uurgecorrigeerde regressiehelling van paneeltemperatuur op buitenluchttemperatuur. BI: 95\\%-dagblok-bootstrapinterval.}
+\label{tab:hour-adjusted}
 \\small
-\\begin{tabular}{lrrr}
-\\toprule
+\begin{tabular}{lrrr}
+\toprule
 Paneel & Ongecorrigeerd (BI) & Uurgecorrigeerd (BI) & n dagen \\\\
-\\midrule
+\midrule
 PV1 & 1,181 [1,070; 1,398] & 1,044 [0,945; 1,163] & 15 \\\\
 PV2 & 0,605 [0,352; 1,171] & 0,294 [0,071; 0,654] & 15 \\\\
 PV3 & 1,617 [1,384; 2,099] & 1,355 [1,158; 1,617] & 15 \\\\
@@ -353,25 +353,25 @@ PV5 & 1,456 [1,277; 1,834] & 1,239 [1,089; 1,443] & 15 \\\\
 PV6 & 1,448 [1,240; 1,910] & 1,188 [1,008; 1,430] & 15 \\\\
 PV7 & 0,935 [0,709; 1,431] & 0,656 [0,451; 0,915] & 15 \\\\
 PV8 & $-1,749$ [$-2,580$; $-0,223$] & $-2,398$ [$-3,340$; $-1,203$] & 15 \\\\
-\\bottomrule
-\\end{tabular}
-\\end{table}
+\bottomrule
+\end{tabular}
+\end{table}
 
-\\begin{figure}[htbp]
-\\centering
-\\begin{tikzpicture}
-\\begin{axis}[xbar, bar width=5pt, width=0.88\\textwidth, height=8.2cm, xmin=-3.8, xmax=2.0, xlabel={Helling (\\(^\\circ\\mathrm{C}/^\\circ\\mathrm{C}\\))}, ylabel={Paneel}, symbolic y coords={PV8,PV7,PV6,PV5,PV4,PV3,PV2,PV1}, ytick=data, legend style={at={(0.5,-0.16)},anchor=north,legend columns=2}, xmajorgrids=true, grid style={gray!20}]
-\\addplot+[fill=solarlight,draw=solarlight] coordinates {(1.181,PV1)(0.605,PV2)(1.617,PV3)(1.421,PV4)(1.456,PV5)(1.448,PV6)(0.935,PV7)(-1.749,PV8)};
-\\addplot+[fill=solarblue,draw=solarblue] coordinates {(1.044,PV1)(0.294,PV2)(1.355,PV3)(1.148,PV4)(1.239,PV5)(1.188,PV6)(0.656,PV7)(-2.398,PV8)};
-\\addplot[black,dashed,domain=-3.8:2.0] {0};
-\\legend{Ongecorrigeerd,UTC-uurgecorrigeerd}
-\\end{axis}
-\\end{tikzpicture}
-\\caption{Regressiehellingen vóór en na correctie voor uur van de dag. Bij PV1--PV7 neemt de helling na correctie af; PV8 blijft afwijkend en vraagt om kanaalcontrole. De figuur toont puntschattingen; de intervallen staan in tabel~\\ref{tab:hour-adjusted}.}
-\\label{fig:slope-compare}
-\\end{figure}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar, bar width=5pt, width=0.88\textwidth, height=8.2cm, xmin=-3.8, xmax=2.0, xlabel={Helling ($^\\circ$C per $^\\circ$C)}, ylabel={Paneel}, symbolic y coords={PV8,PV7,PV6,PV5,PV4,PV3,PV2,PV1}, ytick=data, legend style={at={(0.5,-0.16)},anchor=north,legend columns=2}, xmajorgrids=true, grid style={gray!20}]
+\addplot+[fill=solarlight,draw=solarlight] coordinates {(1.181,PV1)(0.605,PV2)(1.617,PV3)(1.421,PV4)(1.456,PV5)(1.448,PV6)(0.935,PV7)(-1.749,PV8)};
+\addplot+[fill=solarblue,draw=solarblue] coordinates {(1.044,PV1)(0.294,PV2)(1.355,PV3)(1.148,PV4)(1.239,PV5)(1.188,PV6)(0.656,PV7)(-2.398,PV8)};
+\addplot[black,dashed,domain=-3.8:2.0] {0};
+\legend{Ongecorrigeerd,UTC-uurgecorrigeerd}
+\end{axis}
+\end{tikzpicture}
+\caption{Regressiehellingen vóór en na correctie voor uur van de dag. Bij PV1--PV7 neemt de helling na correctie af; PV8 blijft afwijkend en vraagt om kanaalcontrole. De figuur toont puntschattingen; de intervallen staan in tabel~\ref{tab:hour-adjusted}.}
+\label{fig:slope-compare}
+\end{figure}
 
-\\subsection{Beantwoording van de onderzoeksvraag}
+\subsection{Beantwoording van de onderzoeksvraag}
 
 De gepoolde relatie is positief voor PV1--PV7 en negatief voor PV8. Na dagcentrering is de correlatie voor alle acht panelen positief; ook na correctie voor UTC-uur blijven de regressiehellingen van PV1--PV7 positief. de afzonderlijke dagcorrelatie is positief op 12 tot 15 van de 15 meetdagen. Voor PV8 verandert de gepoolde correlatie van \(-0{,}42\) naar \(0{,}46\) binnen dagen. De richting en sterkte van de samenhang hangen dus mede af van de vraag of verschillen tussen daggemiddelden worden meegenomen.
 
@@ -429,7 +429,7 @@ De resultaten beantwoorden de onderzoeksvraag als volgt: over alle meetdagen is 
 \bibitem{pvmet500} RainWise, \textit{PVmet-500 Weather Station: User Manual}. Bar Harbor, ME: RainWise, Inc. Beschrijving geraadpleegd voor de productfamilie; de exacte configuratie van de geïnstalleerde unit is niet vastgelegd.
 \end{thebibliography}
 
-\\section*{Verantwoording AI-gebruik}
+\section*{Verantwoording AI-gebruik}
 Bij het structureren en redigeren van dit verslag en bij het opstellen van een reproduceerbare analysecode is generatieve AI gebruikt. De meetgegevens en interpretaties zijn gebaseerd op de projectbestanden; de auteur blijft verantwoordelijk voor controle van bronverwijzingen, berekeningen, apparatuurgegevens en de definitieve tekst. Ontbrekende productspecificaties zijn expliciet als onbekend gemarkeerd.
 
 \end{document}
