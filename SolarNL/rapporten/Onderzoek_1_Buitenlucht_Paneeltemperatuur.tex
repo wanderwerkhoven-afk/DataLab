@@ -61,7 +61,8 @@ Versie: & 2 december 2026
 \pagenumbering{roman}
 
 \begin{abstract}
-Dit onderzoek beschrijft de samenhang tussen buitenluchttemperatuur en gemeten paneeltemperatuur voor acht PV-panelen op het Solar Field van AMOLF. De analyse gebruikt 314 complete uurparen per paneel uit 15 meetdagen in twee niet-aaneengesloten perioden. Naast gepoolde correlaties en regressiehellingen is een daggecentreerde analyse uitgevoerd om variatie binnen dagen te onderscheiden van verschillen tussen daggemiddelden. De gepoolde Pearson-correlatie is positief voor zeven panelen; na dagcentrering is de correlatie voor alle acht positief. Voor PV8 verandert de correlatie van \(-0{,}42\) gepoold naar \(0{,}46\) binnen dagen, en de dagcorrelatie is op 12 van de 15 dagen positief. Dit verschil laat zien dat de gepoolde uitkomst gevoelig is voor de structuur tussen meetdagen en perioden. De resultaten ondersteunen een positieve binnen-dagassociatie in deze meetreeks, maar tonen geen zelfstandig causaal effect van de buitenluchttemperatuur. De instraling en wind zijn niet in het regressiemodel opgenomen, de Pt100-tagperioden overlappen niet en de PV8-reeks bevat extreme waarden die technische controle vereisen.
+
+Dit onderzoek kwantificeert hoe de buitenluchttemperatuur samenhangt met de gemeten temperatuur van acht PV-panelen op het Solar Field van AMOLF. De analyse omvat 314 complete uurparen per paneel uit 15 meetdagen in twee niet-aaneengesloten perioden. Na een verkennende controle op dekking, uitschieters en mogelijke verschillen tussen meetdagen zijn gepoolde Pearson- en Spearman-correlaties, regressiehellingen, daggecentreerde correlaties en een UTC-uurgecorrigeerd model berekend. Onzekerheid is geschat met 2.000 trekkingen van volledige meetdagen als bootstrapblokken. De gepoolde correlatie is positief voor PV1--PV7 en negatief voor PV8 (\(r=-0{,}42\)). Na dagcentrering is de correlatie voor alle acht panelen positief; bij PV8 wordt \(r=0{,}46\), met positieve correlaties op 12 van de 15 dagen. Ook na correctie voor UTC-uur blijven de puntschattingen voor PV1--PV7 positief (0,29--1,36 \(^{\circ}\mathrm{C}/^{\circ}\mathrm{C}\)); PV8 blijft afwijkend. Dit patroon laat zien dat een analyse van alleen gepoolde gegevens de binnen-dagrelatie kan verhullen. De resultaten ondersteunen een positieve binnen-dagassociatie, maar geen zelfstandig causaal effect. Instraling en wind zijn niet gevalideerd in het model, Pt100-tagperioden overlappen niet en PV8 bevat extreme waarden. Daarom zijn de uitkomsten beperkt tot deze meetreeks en is technische validatie nodig voor een fysische vergelijking tussen panelen.
 \end{abstract}
 
 \noindent\textbf{Trefwoorden:} fotovoltaïsche module, paneeltemperatuur, buitenluchttemperatuur, daggecentreerde correlatie, veldmetingen
@@ -262,7 +263,7 @@ Naast dagcentrering is een aanvullende regressie berekend waarin de gemiddelde d
 
 Voor de gepoolde en UTC-uurgecorrigeerde regressiehellingen zijn 95\%-dagblok-bootstrapintervallen berekend. Daarbij zijn volledige meetdagen 2.000 keer met teruglegging getrokken en is de helling per trekking opnieuw geschat. Door dagen als blokken te trekken, blijven waarnemingen binnen dezelfde dag bij elkaar. De intervallen beschrijven de variatie tussen de beschikbare meetdagen onder deze analysemethode; zij bevatten geen afzonderlijke kalibratie- of instrumentele onzekerheid.
 
-\section{Datakwaliteit en modelaannames}
+\section{Exploratieve data-analyse: datakwaliteit en modelaannames}
 
 De paneeltemperatuurkanalen zijn per paneelnummer aan het beoogde PV-label gekoppeld. Doordat de hoofd- en alternatieve Pt100-tags niet overlappen, kan een sensoroffset niet worden vastgesteld. Dit beperkt vooral de interpretatie van verschillen tussen perioden. De PV8-reeks bevat waarden van ongeveer \(-10{,}1\) tot \(97{,}4\,^\circ\mathrm{C}\); deze waarden vereisen controle van sensor, bedrading, fysieke positie en kanaaltoewijzing voordat de reeks fysisch wordt geïnterpreteerd.
 
@@ -309,8 +310,8 @@ Figuur~\ref{fig:correlation-compare} maakt de verschuiving tussen beide niveaus 
 \centering
 \begin{tikzpicture}
 \begin{axis}[xbar, bar width=5pt, width=0.88\textwidth, height=8.2cm, xmin=-0.6, xmax=1.0, xlabel={Pearson-correlatie}, ylabel={Paneel}, symbolic y coords={PV8,PV7,PV6,PV5,PV4,PV3,PV2,PV1}, ytick=data, legend style={at={(0.5,-0.16)},anchor=north,legend columns=2}, xmajorgrids=true, grid style={gray!20}]
-\addplot+[fill=solarlight,draw=solarlight] coordinates {(0.83,PV1)(0.36,PV2)(0.72,PV3)(0.68,PV4)(0.77,PV5)(0.72,PV6)(0.54,PV7)(-0.42,PV8)};
-\addplot+[fill=solarblue,draw=solarblue] coordinates {(0.83,PV1)(0.74,PV2)(0.72,PV3)(0.73,PV4)(0.77,PV5)(0.75,PV6)(0.73,PV7)(0.46,PV8)};
+\addplot+[fill=solarlight,draw=solarlight,bar shift=2.5pt] coordinates {(0.83,PV1)(0.36,PV2)(0.72,PV3)(0.68,PV4)(0.77,PV5)(0.72,PV6)(0.54,PV7)(-0.42,PV8)};
+\addplot+[fill=solarblue,draw=solarblue,bar shift=-2.5pt] coordinates {(0.83,PV1)(0.74,PV2)(0.72,PV3)(0.73,PV4)(0.77,PV5)(0.75,PV6)(0.73,PV7)(0.46,PV8)};
 \legend{Gepoold,Na dagcentrering}
 \end{axis}
 \end{tikzpicture}
