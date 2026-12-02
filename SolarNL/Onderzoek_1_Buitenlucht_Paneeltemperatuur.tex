@@ -72,74 +72,113 @@ De conclusies gelden voor de onderzochte meetreeks en de omstandigheden tijdens 
 
 \subsection{Leeswijzer}
 
-Hoofdstuk~2 beschrijft de natuurkundige achtergrond van de paneeltemperatuur en de verwachte rol van buitenluchttemperatuur, instraling en warmteafvoer. Hoofdstuk~3 formuleert de hypothesen. Hoofdstuk~4 beschrijft de datasheet, de kwaliteitscontrole en de analysemethoden. In hoofdstuk~5 worden de resultaten per paneel gepresenteerd, met de bijbehorende correlaties, regressies en onzekerheidsintervallen. Hoofdstuk~6 bespreekt hoe de resultaten zich verhouden tot de natuurkundige verwachtingen en welke beperkingen de interpretatie beïnvloeden. Hoofdstuk~7 beantwoordt de onderzoeksvraag; hoofdstuk~8 geeft aanbevelingen voor vervolgmetingen en vervolgonderzoek.
+Hoofdstuk~2 beschrijft de natuurkundige achtergrond van de paneeltemperatuur. Hoofdstuk~3 formuleert de hypothese. Hoofdstuk~4 beschrijft de meetgegevens en statistische methode. Hoofdstuk~5 behandelt datakwaliteit en aannames. Hoofdstuk~6 presenteert de resultaten per paneel en beantwoordt de onderzoeksvraag. De verdere hoofdstukken werken discussie, conclusie en aanbevelingen uit.
 
 \section{Theoretisch kader}
 
-De onderzoeksvraag richt zich op één eenvoudig herkenbare grootheid: de temperatuur van de buitenlucht. Toch kan die temperatuur niet los van de rest van de omgeving worden geïnterpreteerd. Een zonnepaneel ontvangt zonnestraling, zet een deel daarvan om in elektrische energie en geeft warmte af aan de lucht en de omgeving. De gemeten paneeltemperatuur is daardoor de uitkomst van meerdere processen die tegelijkertijd plaatsvinden. Dit hoofdstuk bouwt de redenering stap voor stap op: eerst de warmtebalans van een module, daarna de verwachte rol van de buitenlucht, vervolgens de invloed van instraling en tijd, en ten slotte de statistische manier waarop deze verwachting met de meetgegevens wordt onderzocht.
+Om te begrijpen hoe de buitenluchttemperatuur samenhangt met de temperatuur van zonnepanelen, is eerst de warmtebalans van een PV-module van belang. De module ontvangt zonnestraling, zet een deel daarvan om in elektrische energie en wisselt warmte uit met de omgeving. De paneeltemperatuur is daarmee niet uitsluitend afhankelijk van de buitenlucht, maar ook van instraling en warmteafvoer.
 
-\subsection{Waarom een paneel warmer kan zijn dan de lucht}
+\subsection{Warmteopname en warmteafgifte}
 
-Wanneer zonnestraling op een PV-module valt, wordt een deel gereflecteerd en een deel geabsorbeerd. Van de geabsorbeerde energie wordt een deel als elektrische energie afgevoerd. De energie die niet elektrisch wordt omgezet, draagt bij aan de verwarming van de module. Tegelijkertijd verliest de module warmte aan haar omgeving. Dat gebeurt onder andere door convectie: warmteoverdracht tussen het paneeloppervlak en lucht die langs het paneel beweegt. Ook warmtestraling en warmtegeleiding via de constructie dragen aan de energiebalans bij [1], [2].
+Wanneer zonnestraling op een PV-module valt, wordt een deel gereflecteerd en een deel geabsorbeerd. Een deel van de geabsorbeerde energie wordt als elektrische energie afgevoerd. De overige energie draagt bij aan de verwarming van de module. Tegelijkertijd staat de module warmte af aan haar omgeving. Dit gebeurt onder meer door convectie: warmteoverdracht tussen het paneeloppervlak en lucht die langs het paneel beweegt. Ook warmtestraling en warmtegeleiding via de constructie spelen een rol [1], [2].
 
-De moduletemperatuur wordt dus bepaald door het verschil tussen toegevoerde en afgevoerde energie. Bij veel instraling en beperkte warmteafvoer kan de module warmer worden dan de omringende lucht. De buitenluchttemperatuur blijft daarbij van belang: zij vormt het thermische uitgangsniveau waartegen het paneel warmte uitwisselt. Als instraling, wind en montage gelijk blijven, leidt een hogere buitenluchttemperatuur naar verwachting ook tot een hogere paneeltemperatuur. Die verwachting gaat over de richting van het verband; zij zegt nog niet dat iedere stijging van \(1\,^\circ\mathrm{C}\) buitenlucht precies één graad stijging van het paneel veroorzaakt.
+De temperatuur van de module wordt bepaald door de balans tussen toegevoerde en afgevoerde warmte. Bij veel instraling en beperkte warmteafvoer kan het paneel warmer worden dan de lucht. De buitenluchttemperatuur blijft relevant, omdat zij het thermische uitgangsniveau vormt waartegen het paneel warmte uitwisselt. Wanneer overige omstandigheden gelijk blijven, ligt daarom een hogere paneeltemperatuur bij een hogere buitenluchttemperatuur voor de hand. De omvang van het temperatuurverschil tussen paneel en lucht hangt echter ook af van instraling en warmteafvoer.
 
-\subsection{Van warmtebalans naar temperatuurmodel}
+\subsection{Temperatuurmodellen voor PV-modules}
 
-Een manier om deze processen samen te vatten is het empirische Faiman-model voor de bedrijfstemperatuur van PV-modules [1]:
+Het empirische Faiman-model vat de samenhang tussen buitenluchttemperatuur, instraling en wind samen [1]:
 \begin{equation}
 T_m=T_a+\frac{G_{\mathrm{POA}}}{U_0+U_1v},
 \label{eq:faiman}
 \end{equation}
-waarin \(T_m\) de moduletemperatuur (\(^\circ\mathrm{C}\)) is, \(T_a\) de buitenluchttemperatuur (\(^\circ\mathrm{C}\)), \(G_{\mathrm{POA}}\) de instraling in het vlak van de module (\(\mathrm{W\,m^{-2}}\)), en \(v\) de windsnelheid (\(\mathrm{m\,s^{-1}}\)). De parameters \(U_0\) en \(U_1\) beschrijven het constante en windafhankelijke deel van het warmteverlies. Het model is empirisch omdat de parameters uit metingen worden bepaald [1], [2].
+waarin \(T_m\) de moduletemperatuur (\(^\circ\mathrm{C}\)) is, \(T_a\) de buitenluchttemperatuur (\(^\circ\mathrm{C}\)), \(G_{\mathrm{POA}}\) de instraling in het vlak van de module (\(\mathrm{W\,m^{-2}}\)) en \(v\) de windsnelheid (\(\mathrm{m\,s^{-1}}\)). De parameters \(U_0\) en \(U_1\) beschrijven het constante en windafhankelijke deel van het warmteverlies [1], [2]. Het model is empirisch omdat de parameters uit metingen zijn afgeleid.
 
-De vergelijking maakt de verwachte samenhang concreet. Bij gelijke instraling en windsnelheid bestaat \(T_m\) uit de buitenluchttemperatuur plus een temperatuurtoename door de geabsorbeerde straling. In die vereenvoudigde situatie verschuift \(T_m\) dus mee wanneer \(T_a\) verandert. Tegelijk bepaalt de verhouding tussen instraling en warmteafvoer hoe groot het verschil \(T_m-T_a\) is. Meer instraling vergroot dat verschil doorgaans; sterkere warmteafvoer, bijvoorbeeld door wind, verkleint het. Dit verklaart waarom twee meetmomenten met dezelfde buitenluchttemperatuur toch verschillende paneeltemperaturen kunnen hebben.
+De vergelijking laat zien dat de moduletemperatuur bestaat uit de buitenluchttemperatuur plus een temperatuurtoename die samenhangt met instraling en warmteafvoer. Bij gelijke instraling en windsnelheid verschuift de moduletemperatuur mee met de buitenluchttemperatuur. Tegelijkertijd kan de module bij dezelfde buitenluchttemperatuur warmer of koeler zijn wanneer de instraling of warmteafvoer verandert. Bailek et al. gebruikten regressiemodellen voor de temperatuur aan de achterzijde van PV-modules en namen zowel buitenluchttemperatuur als zonnestraling mee als verklarende variabelen [3]. Dit ondersteunt de verwachting dat beide grootheden relevant zijn voor het begrijpen van paneeltemperatuur.
 
-Bailek et al. onderzochten regressiemodellen voor de temperatuur aan de achterzijde van PV-modules en namen zowel buitenluchttemperatuur als zonnestraling mee als verklarende variabelen [3]. Hun aanpak ondersteunt daarmee de keuze om buitenluchttemperatuur als hoofdvariabele te onderzoeken en instraling te betrekken bij de interpretatie van het temperatuurverschil tussen paneel en lucht. Voor het Solar Field kan de lokale instralingsmeting alleen als numerieke instraling worden behandeld als de meeteenheid, kalibratie en oriëntatie zijn vastgesteld. Tot dat moment beschrijft zij hoogstens een lokale indicatie van veranderende instraling; zij is geen bevestigde \(G_{\mathrm{POA}}\)-waarde.
+\subsection{Betekenis voor de metingen}
 
-Het Faiman-model beschrijft een stationaire benadering: de omstandigheden worden verondersteld gedurende de beschouwde tijd ongeveer constant te zijn. Een werkelijk paneel warmt echter niet onmiddellijk op of af wanneer instraling, wind of lucht temperatuur verandert. Bovendien beïnvloeden moduleconstructie en montage de warmteafvoer [1], [2]. Het model vormt hier daarom de natuurkundige onderbouwing voor de verwachte richting en mogelijke verstorende invloeden, niet een directe voorspelling met vastgestelde modelparameters. Ook is de gemeten paneeltemperatuur een sensorwaarde. Een Pt100 meet de temperatuur op de plek waar hij is aangebracht; zonder bevestigde informatie over die plaats kan die waarde niet zonder meer worden gelijkgesteld aan de gemiddelde celtemperatuur van de module.
+Een modeltemperatuur is een vereenvoudigde beschrijving van een module. De werkelijke warmteafvoer hangt ook af van constructie en montage [1], [2]. Een paneel warmt bovendien niet onmiddellijk op of af wanneer de omstandigheden veranderen. De gemeten temperatuur kan daarom mede worden beïnvloed door instraling en warmteafvoer op eerdere tijdstippen.
 
-\subsection{Waarom eerst samenhang en daarna verandering per graad wordt bepaald}
+Een Pt100 registreert de temperatuur op de plek waar deze is aangebracht. Zonder bevestigde informatie over de sensorpositie kan deze lokale sensorwaarde niet automatisch worden beschouwd als de gemiddelde temperatuur van alle zonnecellen in de module. In dit onderzoek staat daarom de gemeten paneeltemperatuur centraal. De acht panelen worden afzonderlijk beschreven, zonder vooraf aan te nemen dat hun temperatuursensoren of modules onderling identiek zijn.
 
-De meetgegevens kunnen eerst laten zien of buitenlucht- en paneeltemperatuur samen bewegen. Pearson-correlatie \(r\) vat de richting en sterkte van een lineair verband samen voor \(n\) gelijktijdige paren \(x_i\) en \(y_i\) [4]:
-\begin{equation}
-r=\frac{\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})}
-{\sqrt{\sum_{i=1}^{n}(x_i-\bar{x})^2\sum_{i=1}^{n}(y_i-\bar{y})^2}},
-\label{eq:pearson}
-\end{equation}
-waarbij \(x_i\) de buitenluchttemperatuur is, \(y_i\) de paneeltemperatuur en de balkjes de gemiddelden aanduiden. De waarde ligt tussen \(-1\) en \(+1\). Een positieve waarde betekent dat hogere buitenluchttemperaturen doorgaans samengaan met hogere paneeltemperaturen. Een waarde rond nul betekent dat een lineair patroon beperkt is; een kromlijnig patroon kan dan nog steeds aanwezig zijn [4].
+\subsection{Natuurkundige verwachting}
 
-Omdat de natuurkundige relatie niet noodzakelijk een rechte lijn hoeft te vormen, wordt Pearson aangevuld met Spearman-rangcorrelatie \(\rho_s\) [5]:
-\begin{equation}
-\rho_s=\operatorname{corr}\!\left(\operatorname{rank}(x_i),\operatorname{rank}(y_i)\right).
-\label{eq:spearman}
-\end{equation}
-Een rangnummer geeft de plaats van een waarneming wanneer alle waarden van laag naar hoog worden geordend: de laagste waarde krijgt rang 1, de volgende rang 2, enzovoort. Spearman-correlatie berekent de samenhang tussen die rangnummers. Zij laat zien of hogere buitenluchttemperaturen doorgaans samengaan met hogere of lagere paneeltemperaturen, ook wanneer het patroon niet rechtlijnig maar wel overwegend in één richting verloopt. Zo’n patroon heet monotone samenhang. Correlatie beschrijft hoe twee variabelen samen veranderen; op zichzelf bewijst zij niet dat de ene variabele de andere veroorzaakt.
+Op grond van de warmtebalans en temperatuurmodellen wordt een positieve samenhang verwacht tussen buitenluchttemperatuur en paneeltemperatuur: wanneer de buitenlucht warmer is, zal ook de paneeltemperatuur naar verwachting hoger zijn, vooral wanneer instraling en warmteafvoer vergelijkbaar zijn. De theorie voorspelt niet dat de paneeltemperatuur bij elk meetpunt exact evenveel stijgt als de buitenluchttemperatuur. Veranderende instraling, wind, thermische vertraging en sensorplaatsing kunnen de waargenomen relatie mede bepalen. Deze verwachting vormt de basis voor de hypothese in hoofdstuk 3.
 
-Correlatie geeft bovendien geen verandering in graden. Daarvoor is de regressiehelling nodig. Per paneel kan de eenvoudige lineaire relatie worden geschreven als:
+\section{Hypothesen}
+
+De natuurkundige verwachting is dat een hogere buitenluchttemperatuur samengaat met een hogere paneeltemperatuur, wanneer overige omstandigheden vergelijkbaar zijn. Voor ieder paneel wordt daarom de helling van de paneeltemperatuur ten opzichte van de buitenluchttemperatuur afzonderlijk onderzocht.
+
+\begin{itemize}
+    \item Nulhypothese: \(H_0:\beta_1=0\). In de meetreeks is geen lineaire samenhang tussen buitenlucht- en paneeltemperatuur.
+    \item Alternatieve hypothese: \(H_1:\beta_1>0\). Een hogere buitenluchttemperatuur hangt samen met een hogere paneeltemperatuur.
+\end{itemize}
+
+De hypothese beschrijft een verwachte associatie in observationele metingen. Zij veronderstelt niet dat een eventueel verband uitsluitend door de buitenluchttemperatuur wordt veroorzaakt. Instraling, wind en tijdstip kunnen gelijktijdig veranderen.
+
+\section{Methode}
+
+\subsection{Meetgegevens en selectie}
+
+De analyse gebruikt de SolarNL-datasheet met paneeltemperatuurmetingen en de gelijktijdige buitenluchttemperatuur uit de PVMET500-reeks. KNMI-gegevens zijn niet gebruikt. De ruwe waarden zijn op tijdstempel gekoppeld; een buitenluchttemperatuur is alleen gekoppeld wanneer de dichtstbijzijnde meting maximaal twee minuten van de paneelmeting afwijkt. Een enkele buitenluchttemperatuur boven \(40\,^\circ\mathrm{C}\) is als foutkandidaat niet in de analysekolom opgenomen; de oorspronkelijke ruwe waarde is behouden.
+
+Per paneel zijn het hoofdkanaal en de alternatieve Pt100-tag op basis van hetzelfde paneelnummer gekoppeld. De beschikbare Pt100-metingen vallen in twee niet-overlappende perioden: 23 tot en met 28 oktober en 9 tot en met 17 november 2026. De waarden zijn per paneel naar uurgemiddelden geaggregeerd. Voor de correlatie- en regressieanalyse zijn per paneel 314 complete uurparen beschikbaar, verdeeld over 15 meetdagen. Tijden zijn in UTC verwerkt.
+
+\subsection{Correlatie en regressie}
+
+Pearson-correlatie \(r\) beschrijft de richting en sterkte van de lineaire samenhang tussen de buitenluchttemperatuur \(T_a\) en paneeltemperatuur \(T_m\) [4]. Spearman-correlatie \(\rho_s\) is aanvullend berekend op basis van de rangnummers van de waarnemingen; deze maat beschrijft of de variabelen doorgaans in dezelfde of tegengestelde richting veranderen, ook als het patroon niet rechtlijnig is [5].
+
+De verandering per graad is geschat met een afzonderlijke lineaire regressie voor elk paneel:
 \begin{equation}
 T_{m,i}=\beta_0+\beta_1T_{a,i}+\varepsilon_i,
-\label{eq:ols}
+\label{eq:results_model}
 \end{equation}
-waarbij \(\beta_0\) het intercept is, \(\beta_1\) de geschatte gemiddelde verandering in paneeltemperatuur per \(1\,^\circ\mathrm{C}\) verandering in buitenluchttemperatuur en \(\varepsilon_i\) het residu: het verschil tussen de gemeten waarde en de waarde die het model voorspelt. De kleinste-kwadratenmethode kiest de regressielijn waarbij de som van de gekwadrateerde residuen zo klein mogelijk is [6]. De helling, in \(^\circ\mathrm{C}/^\circ\mathrm{C}\), beantwoordt daarmee hoeveel de paneeltemperatuur in de meetreeks gemiddeld verandert per graad buitenlucht.
+waarin \(\beta_1\) de geschatte verandering in paneeltemperatuur per \(1\,^\circ\mathrm{C}\) verschil in buitenluchttemperatuur is en \(\varepsilon_i\) het residu aanduidt. De helling is ongecorrigeerd: instraling, wind en tijdstip zijn niet als verklarende variabelen in dit model opgenomen.
 
-\subsection{Waarom tijdstip en instraling bij de interpretatie horen}
+\subsection{Onzekerheidsbepaling}
 
-De eenvoudige regressie beschrijft de ruwe samenhang. Zij houdt niet apart rekening met omstandigheden die tegelijk met de buitenluchttemperatuur kunnen veranderen. Dat is relevant omdat instraling over de dag verandert en zowel de paneeltemperatuur als de gemeten buitenluchttemperatuur in de tijd kan variëren. Een tweede model kan daarom, wanneer de meetkwaliteit dit toelaat, tijdsblokken en een lokale instralingsindicatie meenemen:
-\begin{equation}
-T_{m,i}=\beta_0+\beta_1T_{a,i}+\beta_2G_i+
-\sum_{h=1}^{H-1}\gamma_h I_{h,i}+\varepsilon_i.
-\label{eq:adjusted}
-\end{equation}
-Hier is \(G_i\) de lokale instralingsvariabele en is \(I_{h,i}\) een indicatorvariabele: een variabele met waarde 0 of 1 die aangeeft of meting \(i\) in tijdsblok \(h\) valt. De coëfficiënt \(\beta_1\) beschrijft dan de samenhang tussen buitenlucht- en paneeltemperatuur bij gelijke waarden van de opgenomen tijds- en instralingsvariabelen. Dit heet een conditionele associatie. Door de eenvoudige en uitgebreide helling naast elkaar te zetten, wordt zichtbaar of de ruwe relatie verandert wanneer deze gemeten omstandigheden worden meegewogen. Een onbekend gekalibreerde instralingssensor kan daarbij alleen als proxy dienen; de absolute waarde kan dan niet als fysische instraling worden uitgelegd.
+Voor iedere regressiehelling is een 95\%-dagblok-bootstrapinterval berekend. Daarbij zijn volledige meetdagen 2.000 keer met teruglegging getrokken en is de helling per trekking opnieuw geschat. Door dagen als blokken te trekken, blijven waarnemingen binnen dezelfde dag bij elkaar. De intervallen beschrijven de variatie tussen de beschikbare meetdagen onder deze analysemethode; zij bevatten geen afzonderlijke kalibratie- of instrumentele onzekerheid [6].
 
-De tijdsvolgorde is ook van belang voor de onzekerheid. Metingen die kort na elkaar zijn verzameld, delen vaak vrijwel dezelfde weersomstandigheden en kunnen daardoor op elkaar lijken. Ze zijn dan niet gelijk aan evenveel onafhankelijke herhalingen. De analyse moet daarom rekening houden met de meetfrequentie en samenhang in de tijd. Bij regressieschattingen wordt een 95%-betrouwbaarheidsinterval gerapporteerd. Dit interval geeft de onzekerheid rond de geschatte helling weer; onder de modelaannames zouden intervallen die op dezelfde manier uit herhaalde steekproeven worden berekend in ongeveer 95% van de gevallen de werkelijke parameter bevatten. Het interval is niet het bereik waarbinnen 95% van de meetpunten ligt [6].
+\section{Datakwaliteit en aannames}
 
-\subsection{Verwachting voor dit onderzoek}
+De paneeltemperatuurkanalen zijn per paneelnummer aan het bijbehorende PV-label gekoppeld. De twee tagperioden overlappen niet. Een eventuele offset tussen de tags kan daardoor niet met gelijktijdige metingen worden gecontroleerd. De analyse behandelt de tags als metingen van de beoogde paneelgrootheid, maar houdt deze niet-overlappende perioden als beperking aan.
 
-Uit de energiebalans volgt de verwachting dat een hogere buitenluchttemperatuur samengaat met een hogere paneeltemperatuur, wanneer overige omstandigheden vergelijkbaar zijn. De modellen en regressiestudie ondersteunen daarnaast dat instraling mede samenhangt met de paneeltemperatuur [1], [2], [3]. Daarom worden de acht panelen afzonderlijk onderzocht: per paneel worden de correlatie, de eenvoudige regressiehelling en, indien de meetkwaliteit het toelaat, de gecorrigeerde helling bepaald.
+De PV8-temperatuurreeks bevat waarden van ongeveer \(-10{,}1\) tot \(97{,}4\,^\circ\mathrm{C}\). Deze uitersten zijn aanleiding voor sensor- en kanaalcontrole. De uitkomst voor PV8 wordt daarom wel gerapporteerd, maar niet als betrouwbare fysische paneelrespons geïnterpreteerd. Ook voor de andere panelen zijn de regressiehellingen afzonderlijke beschrijvingen; ze vormen geen ranglijst van moduleprestaties.
 
-De toetsbare verwachting is per paneel een positieve helling (\(H_1:\beta_1>0\)); de nulhypothese is \(H_0:\beta_1=0\). De conclusie steunt niet alleen op een p-waarde, maar op de richting en grootte van de helling, het betrouwbaarheidsinterval en de kwaliteit van de betreffende meetreeks. Omdat de omstandigheden niet experimenteel afzonderlijk zijn ingesteld, blijft de regressie een beschrijving van waargenomen samenhang. De uitkomst kan dus laten zien hoe paneeltemperatuur met buitenluchttemperatuur meebeweegt, maar schrijft een gevonden verschil niet automatisch uitsluitend aan buitenluchttemperatuur toe.
+De 314 uurparen per paneel zijn geen 314 onafhankelijke meetdagen. Waarnemingen binnen een dag kunnen op elkaar lijken. Daarom zijn de onzekerheidsintervallen per meetdag gebootstrapt. Er zijn slechts 15 meetdagen beschikbaar, zodat de intervallen voorzichtig moeten worden geïnterpreteerd. Omdat instraling en wind niet in het ongecorrigeerde regressiemodel zijn meegenomen, kan deze analyse de zelfstandige bijdrage van de buitenluchttemperatuur niet isoleren. De resultaten beschrijven samenhang en bewijzen geen causaliteit.
+
+\section{Resultaten}
+
+\subsection{Samenhang per paneel}
+
+Tabel~\ref{tab:temp-results} geeft per paneel de correlaties en de geschatte verandering in paneeltemperatuur per graad buitenluchttemperatuur. Alle acht panelen zijn afzonderlijk geanalyseerd; per paneel zijn 314 complete uurparen uit 15 meetdagen gebruikt.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrl}
+\hline
+Paneel & \(n\) & Pearson \(r\) & Spearman \(\rho_s\) & Helling (95\%-BI) & Beoordeling \\
+\hline
+PV1 & 314 & 0.83 & 0.87 & 1.18 [1.07; 1.40] & Positief \\
+PV2 & 314 & 0.36 & 0.46 & 0.60 [0.35; 1.19] & Zwakker positief \\
+PV3 & 314 & 0.72 & 0.84 & 1.62 [1.38; 2.12] & Positief \\
+PV4 & 314 & 0.68 & 0.82 & 1.42 [1.21; 1.93] & Positief \\
+PV5 & 314 & 0.77 & 0.85 & 1.46 [1.28; 1.82] & Positief \\
+PV6 & 314 & 0.72 & 0.84 & 1.45 [1.25; 1.92] & Positief \\
+PV7 & 314 & 0.54 & 0.72 & 0.94 [0.71; 1.43] & Positief \\
+PV8 & 314 & -0.42 & -0.52 & -1.75 [-2.57; -0.11] & Sensorcontrole nodig \\
+\hline
+\end{tabular}
+\end{center}
+\label{tab:temp-results}
+
+Voor PV1 en PV3 tot en met PV7 zijn zowel Pearson- als Spearman-correlatie positief. De ruwe lineaire samenhang is het sterkst voor PV1 (\(r=0.83\)) en het zwakst voor PV2 (\(r=0.36\)). De ongecorrigeerde regressiehellingen van PV1 tot en met PV7 lopen uiteen van \(0.60\) tot \(1.62\,^\circ\mathrm{C}/^\circ\mathrm{C}\). Dat betekent bijvoorbeeld dat een stijging van \(1\,^\circ\mathrm{C}\) in de buitenlucht in de PV1-meetreeks gemiddeld samengaat met ongeveer \(1.18\,^\circ\mathrm{C}\) hogere paneeltemperatuur. Dit is een beschrijvende helling, geen geïsoleerd causaal effect.
+
+PV8 heeft een negatieve correlatie en regressiehelling. Omdat de meetreeks extreme temperaturen bevat, wordt deze uitkomst niet als bewijs voor een negatieve fysische respons beschouwd. De PV8-sensor of kanaaltoewijzing moet eerst worden gecontroleerd.
+
+\subsection{Beantwoording van de onderzoeksvraag}
+
+In zeven van de acht paneelreeksen hangt een hogere gemeten buitenluchttemperatuur samen met een hogere gemeten paneeltemperatuur. De sterkte van die ruwe samenhang verschilt per paneel. Voor PV8 is de temperatuurreeks onvoldoende betrouwbaar om een inhoudelijke richting vast te stellen. Omdat de regressies niet corrigeren voor instraling, wind en tijdstip, laten de resultaten zien hoe de temperaturen in deze meetreeks samen veranderen, maar niet welk deel uitsluitend aan de buitenluchttemperatuur kan worden toegeschreven.
 
 \begin{thebibliography}{9}
 \bibitem{faiman} D. Faiman, ``Assessing the outdoor operating temperature of photovoltaic modules,'' \textit{Progress in Photovoltaics: Research and Applications}, vol. 16, no. 4, pp. 307--315, 2008, doi: 10.1002/pip.813.
