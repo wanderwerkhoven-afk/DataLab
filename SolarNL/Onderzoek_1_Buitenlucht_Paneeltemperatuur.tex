@@ -153,7 +153,10 @@ De 314 uurparen per paneel zijn geen 314 onafhankelijke meetdagen. Waarnemingen 
 
 Tabel~\ref{tab:temp-results} geeft per paneel de correlaties en de geschatte verandering in paneeltemperatuur per graad buitenluchttemperatuur. Alle acht panelen zijn afzonderlijk geanalyseerd; per paneel zijn 314 complete uurparen uit 15 meetdagen gebruikt.
 
-\begin{center}
+\begin{table}[htbp]
+\centering
+\caption{Correlatie en ongecorrigeerde regressiehelling tussen buitenlucht- en paneeltemperatuur per paneel. Het interval is een 95\%-dagblok-bootstrapinterval.}
+\label{tab:temp-results}
 \small
 \begin{tabular}{lrrrrl}
 \hline
@@ -169,8 +172,7 @@ PV7 & 314 & 0.54 & 0.72 & 0.94 [0.71; 1.43] & Positief \\
 PV8 & 314 & -0.42 & -0.52 & -1.75 [-2.57; -0.11] & Sensorcontrole nodig \\
 \hline
 \end{tabular}
-\end{center}
-\label{tab:temp-results}
+\end{table}
 
 Voor PV1 en PV3 tot en met PV7 zijn zowel Pearson- als Spearman-correlatie positief. De ruwe lineaire samenhang is het sterkst voor PV1 (\(r=0.83\)) en het zwakst voor PV2 (\(r=0.36\)). De ongecorrigeerde regressiehellingen van PV1 tot en met PV7 lopen uiteen van \(0.60\) tot \(1.62\,^\circ\mathrm{C}/^\circ\mathrm{C}\). Dat betekent bijvoorbeeld dat een stijging van \(1\,^\circ\mathrm{C}\) in de buitenlucht in de PV1-meetreeks gemiddeld samengaat met ongeveer \(1.18\,^\circ\mathrm{C}\) hogere paneeltemperatuur. Dit is een beschrijvende helling, geen geïsoleerd causaal effect.
 
