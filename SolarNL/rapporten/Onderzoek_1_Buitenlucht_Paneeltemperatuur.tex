@@ -165,7 +165,7 @@ waarin \(C_A\) de warmtecapaciteit per oppervlak is, \(\alpha\) de geabsorbeerde
 
 Het Faiman-model is een stationaire, empirische benadering van deze energiebalans. Wanneer instraling en wind constant worden gehouden, volgt uit vergelijking~\ref{eq:faiman} dat een verandering van \(1\,^\circ\mathrm{C}\) in \(T_a\) een verandering van \(1\,^\circ\mathrm{C}\) in \(T_m\) voorspelt. De regressiehelling in dit onderzoek hoeft daarom niet gelijk aan 1 te zijn. In de veldmetingen veranderen de omstandigheden niet onafhankelijk: buitenluchttemperatuur kan samen oplopen met instraling, terwijl wind en thermische opslag eveneens variëren. De ongecorrigeerde helling vat die gezamenlijke variatie samen en is geen directe schatting van één afzonderlijk natuurkundig mechanisme.
 
-De warmtecapaciteit in vergelijking~\ref{eq:energy_balance} betekent bovendien dat het paneel niet onmiddellijk reageert op veranderende omstandigheden. Een paneel kan tijdens opwarming of afkoeling achterlopen op de buitenlucht. Uurgemiddelden verminderen korte fluctuaties, maar nemen deze thermische vertraging niet weg. Een vervolgmodel zou daarom naast gelijktijdige waarden ook vertraagde buitenlucht- en instralingsmetingen kunnen vergelijken. Met de huidige analyse is die vertraging niet afzonderlijk geschat.
+De warmtecapaciteit in vergelijking~\ref{eq:energy_balance} betekent bovendien dat het paneel niet onmiddellijk reageert op veranderende omstandigheden. Een paneel kan tijdens opwarming of afkoeling achterlopen op de buitenlucht. Uurdata verminderen korte fluctuaties, maar nemen deze thermische vertraging niet weg. Een vervolgmodel zou daarom naast gelijktijdige waarden ook vertraagde buitenlucht- en instralingsmetingen kunnen vergelijken. Met de huidige analyse is die vertraging niet afzonderlijk geschat.
 
 \subsection{Natuurkundige verwachting}
 
@@ -262,7 +262,7 @@ Naast dagcentrering is een aanvullende regressie berekend waarin de gemiddelde d
 
 \subsection{Onzekerheidsbepaling}
 
-Voor de gepoolde en UTC-uurgecorrigeerde regressiehellingen zijn 95\%-dagblok-bootstrapintervallen berekend. Daarbij zijn volledige meetdagen 2.000 keer met teruglegging getrokken en is de helling per trekking opnieuw geschat. Door dagen als blokken te trekken, blijven waarnemingen binnen dezelfde dag bij elkaar. De intervallen beschrijven de variatie tussen de beschikbare meetdagen onder deze analysemethode; zij bevatten geen afzonderlijke kalibratie- of instrumentele onzekerheid.
+Voor beide regressiehellingen is een 95\%-betrouwbaarheidsinterval bepaald met een dagblok-bootstrap. Daarbij zijn volledige meetdagen 2.000 keer met teruglegging getrokken en is de helling per trekking opnieuw geschat. Door dagen als blokken te trekken, blijven waarnemingen binnen dezelfde dag bij elkaar. De intervallen beschrijven de variatie tussen de beschikbare meetdagen onder deze analysemethode; zij bevatten geen afzonderlijke kalibratie- of instrumentele onzekerheid.
 
 \section{Exploratieve data-analyse: datakwaliteit en modelaannames}
 
@@ -377,7 +377,7 @@ PV8 & $-1,749$ [$-2,580$; $-0,223$] & $-2,398$ [$-3,340$; $-1,203$] & 15 \\
 \begin{axis}[xbar, bar width=5pt, width=0.88\textwidth, height=8.2cm, xmin=-3.8, xmax=2.0, xlabel={Helling ($^\circ$C per $^\circ$C)}, ylabel={Paneel}, symbolic y coords={PV8,PV7,PV6,PV5,PV4,PV3,PV2,PV1}, ytick=data, legend style={at={(0.5,-0.16)},anchor=north,legend columns=2}, xmajorgrids=true, grid style={gray!20}]
 \addplot+[fill=solarlight,draw=solarlight] coordinates {(1.181,PV1)(0.605,PV2)(1.617,PV3)(1.421,PV4)(1.456,PV5)(1.448,PV6)(0.935,PV7)(-1.749,PV8)};
 \addplot+[fill=solarblue,draw=solarblue] coordinates {(1.044,PV1)(0.294,PV2)(1.355,PV3)(1.148,PV4)(1.239,PV5)(1.188,PV6)(0.656,PV7)(-2.398,PV8)};
-\addplot[black,dashed,domain=-3.8:2.0] {0};
+\addplot[black,dashed] coordinates {(0,PV1)(0,PV8)};
 \legend{Ongecorrigeerd,UTC-uurgecorrigeerd}
 \end{axis}
 \end{tikzpicture}
