@@ -188,7 +188,7 @@ De meetopstelling is als een bestaande veldinstallatie onderzocht; voor dit vers
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[node distance=1.5cm, every node/.style={draw, rounded corners, align=center, minimum height=1.0cm, text width=3.0cm}, arr/.style={->, thick, color=solarblue}]
+\begin{tikzpicture}[node distance=0.8cm, every node/.style={draw, rounded corners, align=center, minimum height=1.0cm, text width=2.4cm}, arr/.style={->, thick, color=solarblue}]
 \node (pv) {8 PV-modules\\Pt100-temperatuurkanalen};
 \node[right=of pv] (logger) {Meetregistratie\\tijdstempels en tags};
 \node[right=of logger] (join) {Koppeling\\maximaal 2 min};
@@ -206,14 +206,14 @@ Tabel~\ref{tab:apparatuur} vermeldt de apparatuur en gegevensbronnen voor zover 
 \centering
 \caption{Meetapparatuur en herleidbaarheid van de gebruikte kanalen.}
 \label{tab:apparatuur}
-\\small
+\small
 \begin{tabularx}{\textwidth}{l l X X}
 \toprule
-Grootheid & Kanaal / type & Fabrikant of bron & Beschikbare specificatie \\\\
+Grootheid & Kanaal / type & Fabrikant of bron & Beschikbare specificatie \\
 \midrule
-Paneeltemperatuur & Pt100 per PV-label & Niet vastgelegd in de projectdocumentatie & Sensorpositie, elementtype en kalibratiecertificaat ontbreken \\\\
-Buitenluchttemperatuur & PVMET500 & RainWise (productfamilie) & Exacte configuratie, serienummer en kalibratiestatus niet vastgelegd \\\\
-Tijdregistratie & InfluxDB-export & Solar Field meetregistratie & Export bevat tijdstempels en tags; logger- en firmwaretype niet vastgelegd \\\\
+Paneeltemperatuur & Pt100 per PV-label & Niet vastgelegd in de projectdocumentatie & Sensorpositie, elementtype en kalibratiecertificaat ontbreken \\
+Buitenluchttemperatuur & PVMET500 & RainWise (productfamilie) & Exacte configuratie, serienummer en kalibratiestatus niet vastgelegd \\
+Tijdregistratie & InfluxDB-export & Solar Field meetregistratie & Export bevat tijdstempels en tags; logger- en firmwaretype niet vastgelegd \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -356,16 +356,16 @@ Tabel~\ref{tab:hour-adjusted} vergelijkt de ongecorrigeerde helling met de helli
 \\small
 \begin{tabular}{lrrr}
 \toprule
-Paneel & Ongecorrigeerd (BI) & Uurgecorrigeerd (BI) & n dagen \\\\
+Paneel & Ongecorrigeerd (BI) & Uurgecorrigeerd (BI) & n dagen \\
 \midrule
-PV1 & 1,181 [1,070; 1,398] & 1,044 [0,945; 1,163] & 15 \\\\
-PV2 & 0,605 [0,352; 1,171] & 0,294 [0,071; 0,654] & 15 \\\\
-PV3 & 1,617 [1,384; 2,099] & 1,355 [1,158; 1,617] & 15 \\\\
-PV4 & 1,421 [1,191; 1,899] & 1,148 [0,956; 1,406] & 15 \\\\
-PV5 & 1,456 [1,277; 1,834] & 1,239 [1,089; 1,443] & 15 \\\\
-PV6 & 1,448 [1,240; 1,910] & 1,188 [1,008; 1,430] & 15 \\\\
-PV7 & 0,935 [0,709; 1,431] & 0,656 [0,451; 0,915] & 15 \\\\
-PV8 & $-1,749$ [$-2,580$; $-0,223$] & $-2,398$ [$-3,340$; $-1,203$] & 15 \\\\
+PV1 & 1,181 [1,070; 1,398] & 1,044 [0,945; 1,163] & 15 \\
+PV2 & 0,605 [0,352; 1,171] & 0,294 [0,071; 0,654] & 15 \\
+PV3 & 1,617 [1,384; 2,099] & 1,355 [1,158; 1,617] & 15 \\
+PV4 & 1,421 [1,191; 1,899] & 1,148 [0,956; 1,406] & 15 \\
+PV5 & 1,456 [1,277; 1,834] & 1,239 [1,089; 1,443] & 15 \\
+PV6 & 1,448 [1,240; 1,910] & 1,188 [1,008; 1,430] & 15 \\
+PV7 & 0,935 [0,709; 1,431] & 0,656 [0,451; 0,915] & 15 \\
+PV8 & $-1,749$ [$-2,580$; $-0,223$] & $-2,398$ [$-3,340$; $-1,203$] & 15 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -373,7 +373,7 @@ PV8 & $-1,749$ [$-2,580$; $-0,223$] & $-2,398$ [$-3,340$; $-1,203$] & 15 \\\\
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
-\begin{axis}[xbar, bar width=5pt, width=0.88\textwidth, height=8.2cm, xmin=-3.8, xmax=2.0, xlabel={Helling ($^\\circ$C per $^\\circ$C)}, ylabel={Paneel}, symbolic y coords={PV8,PV7,PV6,PV5,PV4,PV3,PV2,PV1}, ytick=data, legend style={at={(0.5,-0.16)},anchor=north,legend columns=2}, xmajorgrids=true, grid style={gray!20}]
+\begin{axis}[xbar, bar width=5pt, width=0.88\textwidth, height=8.2cm, xmin=-3.8, xmax=2.0, xlabel={Helling ($^\circ$C per $^\\circ$C)}, ylabel={Paneel}, symbolic y coords={PV8,PV7,PV6,PV5,PV4,PV3,PV2,PV1}, ytick=data, legend style={at={(0.5,-0.16)},anchor=north,legend columns=2}, xmajorgrids=true, grid style={gray!20}]
 \addplot+[fill=solarlight,draw=solarlight] coordinates {(1.181,PV1)(0.605,PV2)(1.617,PV3)(1.421,PV4)(1.456,PV5)(1.448,PV6)(0.935,PV7)(-1.749,PV8)};
 \addplot+[fill=solarblue,draw=solarblue] coordinates {(1.044,PV1)(0.294,PV2)(1.355,PV3)(1.148,PV4)(1.239,PV5)(1.188,PV6)(0.656,PV7)(-2.398,PV8)};
 \addplot[black,dashed,domain=-3.8:2.0] {0};
