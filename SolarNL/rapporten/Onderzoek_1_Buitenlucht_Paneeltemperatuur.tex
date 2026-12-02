@@ -123,18 +123,17 @@ De warmtecapaciteit in vergelijking~\ref{eq:energy_balance} betekent bovendien d
 
 Op grond van de warmtebalans en temperatuurmodellen wordt een positieve samenhang verwacht tussen buitenluchttemperatuur en paneeltemperatuur: wanneer de buitenlucht warmer is, zal ook de paneeltemperatuur naar verwachting hoger zijn, vooral wanneer instraling en warmteafvoer vergelijkbaar zijn. De theorie voorspelt niet dat de paneeltemperatuur bij elk meetpunt exact evenveel stijgt als de buitenluchttemperatuur. Veranderende instraling, wind, thermische vertraging en sensorplaatsing kunnen de waargenomen relatie mede bepalen. Deze verwachting vormt de basis voor de hypothese in hoofdstuk 3.
 
-\section{Hypothesen}
+\section{Hypothesen en toetsbare verwachtingen}
 
-De natuurkundige verwachting is dat een hogere buitenluchttemperatuur samengaat met een hogere paneeltemperatuur, wanneer overige omstandigheden vergelijkbaar zijn. Voor ieder paneel wordt daarom de helling van de paneeltemperatuur ten opzichte van de buitenluchttemperatuur afzonderlijk onderzocht.
+Uit de warmtebalans volgt een conditionele verwachting: bij gelijke instraling, windsnelheid en thermische toestand leidt een hogere buitenluchttemperatuur tot een hogere moduletemperatuur. De meetreeks bevat echter geen gevalideerde instralings- en windcovariaten en is observationeel. Daarom wordt deze fysische verwachting niet opgevat als een toets van een geïsoleerd causaal effect.
 
-\begin{itemize}
-    \item Nulhypothese: \(H_0:\beta_1=0\). In de meetreeks is geen lineaire samenhang tussen buitenlucht- en paneeltemperatuur.
-    \item Alternatieve hypothese: \(H_1:\beta_1>0\). Een hogere buitenluchttemperatuur hangt samen met een hogere paneeltemperatuur.
-\end{itemize}
+De analyse operationaliseert de verwachting in twee stappen. Ten eerste wordt per paneel de gepoolde associatie over alle uurparen beschreven. Ten tweede wordt onderzocht of de richting van de associatie behouden blijft wanneer het gemiddelde niveau van iedere meetdag wordt verwijderd. De vooraf geformuleerde verwachting is dat de binnen-daghelling positief is. De gepoolde uitkomst mag daarvan afwijken wanneer verschillen tussen dagen of meetperioden de variabelen gezamenlijk beïnvloeden. Dit is met name relevant voor de niet-overlappende tagperioden.
 
-De hypothese beschrijft een verwachte associatie in observationele metingen. Zij veronderstelt niet dat een eventueel verband uitsluitend door de buitenluchttemperatuur wordt veroorzaakt. Instraling, wind en tijdstip kunnen gelijktijdig veranderen.
+Er wordt geen formele nulhypothesetoets uitgevoerd. De regressiehellingen en dagblok-bootstrapintervallen worden gebruikt als beschrijvende effectmaten met onzekerheidsindicatie. Een interval dat nul uitsluit bewijst in deze observationele, geclusterde meetreeks geen causaliteit; evenmin betekent een interval dat nul bevat dat er geen fysische relatie bestaat.
 
 \section{Methode}
+
+De analysemethode volgt rechtstreeks uit de onderzoeksvraag. De gepoolde correlatie beschrijft de totale associatie in de geselecteerde metingen; dagcentrering onderzoekt of deze associatie overeind blijft wanneer stabiele verschillen tussen dagen worden verwijderd. De twee uitkomsten beantwoorden dus verschillende onderdelen van de vraag en worden naast elkaar geïnterpreteerd, niet als concurrerende schattingen van één universele natuurkundige constante.
 
 \subsection{Meetgegevens en selectie}
 
@@ -182,13 +181,13 @@ De paneeltemperatuurkanalen zijn per paneelnummer aan het beoogde PV-label gekop
 
 De 314 uurparen per paneel zijn geclusterd in 15 meetdagen. Uurmetingen binnen dezelfde dag delen weersomstandigheden en kunnen temporeel afhankelijk zijn. De dagblok-bootstrap houdt de clustering binnen een dag bij de intervalberekening, maar corrigeert niet voor alle vormen van seriële afhankelijkheid en kan met 15 blokken geen brede populatie-onzekerheid vaststellen.
 
-De beschikbare EDA beoordeelt de richting van de samenhang en de gevoeligheid voor daggemiddelden. Zij bevestigt geen lineair regressiemodel. Normaliteit en variantiepatronen van residuen, invloedrijke waarnemingen, tijdstipafhankelijkheid en gevoeligheid voor de gekozen selectie zijn niet systematisch getest. Instraling en wind ontbreken als gevalideerde modelvariabelen. Deze aannames gelden daarom als onbeoordeeld, niet als bevestigd.
+De EDA is gericht op de relaties die nodig zijn om de onderzoeksvraag te beantwoorden: gepoolde samenhang, samenhang van afwijkingen binnen dezelfde dag, consistentie van de richting over dagen en verschillen tussen meetperioden. Deze analyses ondersteunen de keuze om gepoolde en daggecentreerde uitkomsten apart te rapporteren. Zij valideren op zichzelf geen lineair regressiemodel. Normaliteit en variantiepatronen van residuen, invloedrijke waarnemingen, tijdstipafhankelijkheid en gevoeligheid voor de gekozen selectie zijn niet systematisch getest. Instraling en wind ontbreken als gevalideerde modelvariabelen. Deze aannames gelden daarom als onbeoordeeld, niet als bevestigd.
 
 \section{Resultaten}
 
 \subsection{Samenhang per paneel}
 
-Tabel~\ref{tab:temp-results} geeft per paneel de correlaties en de geschatte verandering in paneeltemperatuur per graad buitenluchttemperatuur. Alle acht panelen zijn afzonderlijk geanalyseerd; per paneel zijn 314 complete uurparen uit 15 meetdagen gebruikt.
+De eerste deelvraag betreft de totale samenhang over de geselecteerde meetdagen. Tabel~\ref{tab:temp-results} geeft daarom per paneel de gepoolde correlaties en de geschatte verandering in paneeltemperatuur per graad buitenluchttemperatuur. Alle acht panelen zijn afzonderlijk geanalyseerd; per paneel zijn 314 complete uurparen uit 15 meetdagen gebruikt. De tweede tabel onderzoekt vervolgens hoe gevoelig de richting is voor verschillen in daggemiddelden.
 
 \begin{table}[htbp]
 \centering
@@ -254,7 +253,7 @@ De data ondersteunen een positieve binnen-dagassociatie voor de onderzochte meet
 
 \subsection{Interpretatie in het licht van de warmtebalans}
 
-De gepoolde correlaties voor PV1--PV7 hebben de verwachte positieve richting. De overeenkomstige daggecentreerde correlaties zijn eveneens positief. Dit is consistent met de warmtebalans: bij vergelijkbare instraling en warmteafvoer vormt een hogere buitenluchttemperatuur een hoger thermisch uitgangsniveau voor de module. De gegevens laten echter ook zien dat daggemiddelden ertoe doen. De sterkere binnen-dagcorrelaties voor PV2 en PV7 en vooral de tekenomslag bij PV8 tonen dat één gepoolde correlatie niet hetzelfde beschrijft als de relatie binnen een dag.
+De gepoolde correlaties voor PV1--PV7 hebben de verwachte positieve richting en de binnen-dagcorrelaties zijn voor alle panelen positief. Dit patroon is consistent met de conditionele verwachting uit de warmtebalans: bij vergelijkbare instraling en warmteafvoer vormt een hogere buitenluchttemperatuur een hoger thermisch uitgangsniveau voor de module. Consistentie met een fysisch model is hier ondersteunend bewijs, geen identificatie van het afzonderlijke effect van buitenlucht. De gegevens laten echter ook zien dat daggemiddelden ertoe doen. De sterkere binnen-dagcorrelaties voor PV2 en PV7 en vooral de tekenomslag bij PV8 tonen dat één gepoolde correlatie niet hetzelfde beschrijft als de relatie binnen een dag.
 
 De stationaire Faiman-relatie geeft onder constante instraling en wind een conditionele helling van één. De gepoolde hellingen van PV1--PV7 lopen van 0,60 tot 1,62, terwijl de daggecentreerde hellingen tussen 1,83 en 2,68 liggen. Geen van beide schattingen is rechtstreeks vergelijkbaar met de conditionele theoretische helling: het veldmodel houdt instraling en wind niet constant, en de daggecentreerde analyse verwijdert alleen daggemiddelden. De verschillen kunnen dus voortkomen uit samen veranderende weersvariabelen, thermische traagheid, montage of sensoreigenschappen. Ze vormen geen bewijs dat de panelen verschillende intrinsieke thermische prestaties hebben.
 
@@ -280,7 +279,7 @@ De 95\%-dagblok-bootstrapintervallen houden uurmetingen van dezelfde dag bij elk
 
 In de beschikbare meetreeks gaan hogere buitenluchttemperaturen binnen meetdagen doorgaans samen met hogere paneeltemperaturen. De daggecentreerde correlatie is positief voor alle acht panelen; de correlatie op afzonderlijke dagen is positief op 12 tot 15 van de 15 meetdagen. De gepoolde correlatie is positief voor PV1--PV7, maar negatief voor PV8. Voor PV8 verandert \(r\) van \(-0{,}42\) gepoold naar \(0{,}46\) binnen dagen. Deze tekenomslag maakt duidelijk dat verschillen tussen dagen of meetperioden de gepoolde relatie kunnen domineren.
 
-De resultaten ondersteunen daarmee een positieve binnen-dagassociatie in deze dataset, maar tonen geen geïsoleerd causaal effect van de buitenluchttemperatuur. Instraling en wind zijn niet gemodelleerd, de sensorperioden overlappen niet en PV8 bevat extreme meetwaarden. Een betrouwbare fysieke vergelijking tussen alle panelen is pas mogelijk na controle van de sensorkanalen en een vervolgmeting met gelijktijdige, gevalideerde meteorologische variabelen.
+De resultaten beantwoorden de onderzoeksvraag als volgt: over alle meetdagen is de associatie positief voor PV1--PV7 en negatief voor PV8, terwijl de binnen-dagassociatie voor alle acht panelen positief is. De gepoolde relatie hangt dus mede af van dag- en periodeverschillen. Dit ondersteunt de hypothese van een positieve binnen-dagassociatie, maar niet een geïsoleerd causaal effect van buitenluchttemperatuur. Instraling en wind zijn niet gemodelleerd, de sensorperioden overlappen niet en PV8 bevat extreme meetwaarden. Een betrouwbare fysieke vergelijking tussen panelen vereist eerst kanaalcontrole en vervolgens een vervolgmeting waarin paneeltemperatuur, instraling en wind gelijktijdig en gevalideerd worden geregistreerd.
 
 \section{Aanbevelingen voor vervolgonderzoek}
 
