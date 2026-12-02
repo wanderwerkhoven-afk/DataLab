@@ -213,17 +213,17 @@ window.initSolarNLResults=function(){
  target.dataset.ready='true';
  const D=window.SolarNLData
  const colors=['#287a74','#d19a3b','#4f7ca5','#9d5a74','#6a9c5e','#805d9b','#d36a43','#617b84'];
- const traces=[],annotations=[],layout={paper_bgcolor:'#fff',plot_bgcolor:'#fff',font:{family:'Inter,system-ui,sans-serif',color:'#19384a'},margin:{l:65,r:28,t:44,b:58},height:720,showlegend:false,hovermode:'closest',grid:{rows:2,columns:4,pattern:'independent'},annotations:[]};
+ const traces=[],annotations=[],layout={paper_bgcolor:'#fff',plot_bgcolor:'#fff',font:{family:'Inter,system-ui,sans-serif',color:'#19384a'},margin:{l:65,r:28,t:78,b:58},height:720,title:{text:'Paneeltemperatuur versus buitenluchttemperatuur per PV-paneel',x:.5,xanchor:'center',font:{size:18}},showlegend:false,hovermode:'closest',grid:{rows:2,columns:4,pattern:'independent'},annotations:[]};
  Object.keys(D.panels).forEach((panel,index)=>{
    const s=D.panels[panel], n=index+1, xid=n===1?'x':'x'+n, yid=n===1?'y':'y'+n, xkey=n===1?'xaxis':'xaxis'+n, ykey=n===1?'yaxis':'yaxis'+n;
    const col=index%4,row=Math.floor(index/4), x0=col*.25+.065,x1=(col+1)*.25-.018,y0=row===0?.56:.10,y1=row===0?.91:.44;
-   layout[xkey]={domain:[x0,x1],anchor:yid,showgrid:true,gridcolor:'#e6eceb',zeroline:false,tickfont:{size:10},title:row===1?{text:'Buitenlucht (°C)',font:{size:10}}:undefined};
-   layout[ykey]={domain:[y0,y1],anchor:xid,showgrid:true,gridcolor:'#e6eceb',zeroline:false,tickfont:{size:10},title:col===0?{text:'Paneel (°C)',font:{size:10}}:undefined};
+   layout[xkey]={domain:[x0,x1],anchor:yid,showgrid:true,gridcolor:'#e6eceb',zeroline:false,tickfont:{size:10},title:row===1?{text:'Buitenluchttemperatuur (°C)',font:{size:10}}:undefined};
+   layout[ykey]={domain:[y0,y1],anchor:xid,showgrid:true,gridcolor:'#e6eceb',zeroline:false,tickfont:{size:10},title:col===0?{text:'Paneeltemperatuur (°C)',font:{size:10}}:undefined};
    annotations.push({text:panel+(panel==='PV8'?' †':''),x:(x0+x1)/2,y:y1+.045,xref:'paper',yref:'paper',showarrow:false,font:{size:13,color:panel==='PV8'?'#a84d38':'#102b3b'}});
    const custom=D.times.map((t,j)=>[t,(s.y[j]-D.air[j]).toFixed(2)]);
-   traces.push({type:'scatter',mode:'markers',x:D.air,y:s.y,xaxis:xid,yaxis:yid,customdata:custom,marker:{size:5.5,opacity:.78,color:'#4f7ca5'},hovertemplate:'Tijd (UTC): %{customdata[0]}<br>Buitenlucht: %{x:.2f} °C<br>Paneel: %{y:.2f} °C<br>Paneel − lucht: %{customdata[1]} °C<extra>'+panel+'</extra>'});
+   traces.push({type:'scatter',mode:'markers',x:D.air,y:s.y,xaxis:xid,yaxis:yid,customdata:custom,marker:{size:5.5,opacity:.78,color:'#287a74'},hovertemplate:'Tijd (UTC): %{customdata[0]}<br>Buitenlucht: %{x:.2f} °C<br>Paneel: %{y:.2f} °C<br>Paneel − lucht: %{customdata[1]} °C<extra>'+panel+'</extra>'});
    const xmin=Math.min(...D.air),xmax=Math.max(...D.air);
-   traces.push({type:'scatter',mode:'lines',x:[xmin,xmax],y:[s.intercept+s.slope*xmin,s.intercept+s.slope*xmax],xaxis:xid,yaxis:yid,line:{color:panel==='PV8'?'#a84d38':'#287a74',width:2.5},hoverinfo:'skip'});
+   traces.push({type:'scatter',mode:'lines',x:[xmin,xmax],y:[s.intercept+s.slope*xmin,s.intercept+s.slope*xmax],xaxis:xid,yaxis:yid,line:{color:panel==='PV8'?'#a84d38':'#c78d36',width:2.5},hoverinfo:'skip'});
  });
  layout.annotations=annotations;
  Plotly.newPlot(target,traces,layout,{responsive:true,displaylogo:false,modeBarButtonsToRemove:['select2d','lasso2d']});
@@ -244,10 +244,10 @@ window.initSolarNLEDA=function(){
   const dates=Object.keys(dayMap).sort();
   const hours=D.times.map(t=>Number(t.slice(11,13)));
   const axisDate={tickangle:-35,gridcolor:'#edf1f0',type:'category'};
-  Plotly.newPlot('edaCoveragePlot',[{type:'scatter',mode:'markers',x:D.times.map(t=>t.slice(0,10)),y:hours,name:'Geldig uurpaar',marker:{color:'#287a74',size:7,opacity:.78},customdata:D.times,hovertemplate:'%{customdata}<br>uurpaar beschikbaar<extra></extra>'}],{...common,margin:{l:55,r:18,t:15,b:85},xaxis:{...axisDate,title:'Datum'},yaxis:{title:'Uur (UTC)',dtick:2,range:[-0.5,23.5],gridcolor:'#edf1f0'},showlegend:false},{...config});
+  Plotly.newPlot('edaCoveragePlot',[{type:'scatter',mode:'markers',x:D.times.map(t=>t.slice(0,10)),y:hours,name:'Geldig uurpaar',marker:{color:'#287a74',size:7,opacity:.78},customdata:D.times,hovertemplate:'%{customdata}<br>uurpaar beschikbaar<extra></extra>'}],{...common,margin:{l:55,r:18,t:52,b:85},title:{text:'Meetdekking per datum en uur',x:.5,xanchor:'center'},xaxis:{...axisDate,title:'Datum'},yaxis:{title:'Uur (UTC)',dtick:2,range:[-0.5,23.5],gridcolor:'#edf1f0'},showlegend:false},{...config});
   const box=(label,values)=>({type:'box',name:label,y:values,boxpoints:'outliers',marker:{color:'#287a74',size:5},line:{color:'#287a74'},fillcolor:'#dceeea',hovertemplate:label+'<br>%{y:.2f} °C<extra></extra>'});
-  Plotly.newPlot('edaDistributionPlot',[box('Buitenlucht',D.air),...panels.slice(0,7).map(p=>box(p,D.panels[p].y))],{...common,margin:{l:50,r:12,t:15,b:70},xaxis:{title:'Meetreeks',tickangle:-25},yaxis:{title:'Temperatuur (°C)',gridcolor:'#edf1f0'},showlegend:false},{...config});
-  Plotly.newPlot('edaPV8DistributionPlot',[box('PV8',D.panels.PV8.y)],{...common,margin:{l:50,r:15,t:15,b:60},xaxis:{title:'Meetreeks'},yaxis:{title:'Temperatuur (°C)',gridcolor:'#edf1f0'},showlegend:false},{...config});
+  Plotly.newPlot('edaDistributionPlot',[box('Buitenlucht',D.air),...panels.slice(0,7).map(p=>box(p,D.panels[p].y))],{...common,margin:{l:50,r:12,t:52,b:70},title:{text:'Temperatuurverdeling van buitenlucht en PV1–PV7',x:.5,xanchor:'center'},xaxis:{title:'Meetreeks',tickangle:-25},yaxis:{title:'Temperatuur (°C)',gridcolor:'#edf1f0'},showlegend:false},{...config});
+  Plotly.newPlot('edaPV8DistributionPlot',[box('PV8',D.panels.PV8.y)],{...common,margin:{l:50,r:15,t:52,b:60},title:{text:'Temperatuurverdeling van PV8',x:.5,xanchor:'center'},xaxis:{title:'Meetreeks'},yaxis:{title:'Temperatuur (°C)',gridcolor:'#edf1f0'},showlegend:false},{...config});
   const picker=document.getElementById('edaPanelButtons');
   let selected='PV1';
   panels.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='eda-panel-button';b.textContent=p;b.setAttribute('aria-pressed',String(p===selected));b.addEventListener('click',()=>{selected=p;picker.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.textContent===p)));renderPanel(p)});picker.appendChild(b)});
@@ -257,16 +257,16 @@ window.initSolarNLEDA=function(){
     Plotly.react('edaSelectedTime',[
       {type:'scatter',mode:'lines',name:'Buitenlucht',x:D.times,y:D.air,line:{color:'#87949a',width:1.8},hovertemplate:'%{x}<br>Buitenlucht: %{y:.2f} °C<extra></extra>'},
       {type:'scatter',mode:'lines+markers',name:'Paneel',x:D.times,y:D.panels[p].y,line:{color:'#287a74',width:1.8},marker:{color:'#287a74',size:4},hovertemplate:'%{x}<br>'+p+': %{y:.2f} °C<extra></extra>'}
-    ],{...common,margin:{l:50,r:12,t:15,b:70},xaxis:{...axisDate,title:'Datum',nticks:8},yaxis:{title:'Temperatuur (°C)',gridcolor:'#edf1f0'},legend:{orientation:'h',x:.5,xanchor:'center',y:1.18},hovermode:'x'},config);
+    ],{...common,margin:{l:50,r:12,t:50,b:70},title:{text:p+' · temperatuur door de tijd',x:.5,xanchor:'center'},xaxis:{...axisDate,title:'Datum',nticks:8},yaxis:{title:'Temperatuur (°C)',gridcolor:'#edf1f0'},legend:{orientation:'h',x:.5,xanchor:'center',y:1.18},hovermode:'x'},config);
     const x=D.air,y=D.panels[p].y;
     const xmin=Math.min(...x),xmax=Math.max(...x),fitX=[xmin,xmax],fitY=fitX.map(v=>D.panels[p].intercept+D.panels[p].slope*v);
     Plotly.react('edaSelectedScatter',[
       {type:'scatter',mode:'markers',name:'Uurparen',x,y,marker:{color:'#287a74',size:7,opacity:.58},customdata:D.times,hovertemplate:'%{customdata}<br>Buitenlucht %{x:.2f} °C<br>Paneel %{y:.2f} °C<extra></extra>'},
       {type:'scatter',mode:'lines',name:'Lineaire fit',x:fitX,y:fitY,line:{color:'#c78d36',width:2.5},hoverinfo:'skip'}
-    ],{...common,margin:{l:55,r:12,t:15,b:65},xaxis:{title:'Buitenluchttemperatuur (°C)',gridcolor:'#edf1f0'},yaxis:{title:'Paneeltemperatuur (°C)',gridcolor:'#edf1f0'},showlegend:false,annotations:[{xref:'paper',yref:'paper',x:.98,y:.98,xanchor:'right',yanchor:'top',text:'r = '+D.panels[p].pearson.toFixed(2),showarrow:false,font:{size:13,color:'#19384a'}}]},config);
+    ],{...common,margin:{l:55,r:12,t:50,b:65},title:{text:p+' · buitenlucht tegenover paneeltemperatuur',x:.5,xanchor:'center'},xaxis:{title:'Buitenluchttemperatuur (°C)',gridcolor:'#edf1f0'},yaxis:{title:'Paneeltemperatuur (°C)',gridcolor:'#edf1f0'},showlegend:false,annotations:[{xref:'paper',yref:'paper',x:.98,y:.98,xanchor:'right',yanchor:'top',text:'r = '+D.panels[p].pearson.toFixed(2),showarrow:false,font:{size:13,color:'#19384a'}}]},config);
   }
   renderPanel(selected);
-  Plotly.newPlot('edaExcessPlot',panels.map(p=>box(p,D.panels[p].y.map((v,i)=>v-D.air[i]))),{...common,margin:{l:55,r:16,t:15,b:65},xaxis:{title:'Paneel',tickangle:-20},yaxis:{title:'Paneel − buitenlucht (°C)',gridcolor:'#edf1f0',zeroline:true,zerolinecolor:'#87949a'},showlegend:false},{...config});
+  Plotly.newPlot('edaExcessPlot',panels.map(p=>box(p,D.panels[p].y.map((v,i)=>v-D.air[i]))),{...common,margin:{l:55,r:16,t:50,b:65},title:{text:'Temperatuurverschil tussen paneel en buitenlucht',x:.5,xanchor:'center'},xaxis:{title:'Paneel',tickangle:-20},yaxis:{title:'Paneel − buitenlucht (°C)',gridcolor:'#edf1f0',zeroline:true,zerolinecolor:'#87949a'},showlegend:false},{...config});
   const dayCorr=[];
   panels.forEach(p=>dates.forEach(d=>{
     const ids=dayMap[d],xs=ids.map(i=>D.air[i]),ys=ids.map(i=>D.panels[p].y[i]);
@@ -275,11 +275,11 @@ window.initSolarNLEDA=function(){
     const corr=vx&&vy?cov/Math.sqrt(vx*vy):null;
     if(corr!==null)dayCorr.push({p,d,corr,n:ids.length});
   }));
-  Plotly.newPlot('edaDailyCorrPlot',[{type:'scatter',mode:'markers',x:dayCorr.map(o=>o.corr),y:dayCorr.map(o=>o.p),customdata:dayCorr.map(o=>[o.d,o.n]),marker:{color:'#287a74',size:8,opacity:.72},hovertemplate:'%{y} · %{customdata[0]}<br>dagcorrelatie r = %{x:.2f}<br>n = %{customdata[1]} uurparen<extra></extra>'}],{...common,margin:{l:65,r:18,t:15,b:55},xaxis:{title:'Pearson-correlatie per dag',range:[-1,1],dtick:.5,gridcolor:'#edf1f0',zeroline:true,zerolinecolor:'#87949a'},yaxis:{title:'Paneel',categoryorder:'array',categoryarray:panels,autorange:'reversed'},showlegend:false},{...config});
+  Plotly.newPlot('edaDailyCorrPlot',[{type:'scatter',mode:'markers',x:dayCorr.map(o=>o.corr),y:dayCorr.map(o=>o.p),customdata:dayCorr.map(o=>[o.d,o.n]),marker:{color:'#287a74',size:8,opacity:.72},hovertemplate:'%{y} · %{customdata[0]}<br>dagcorrelatie r = %{x:.2f}<br>n = %{customdata[1]} uurparen<extra></extra>'}],{...common,margin:{l:65,r:18,t:50,b:55},title:{text:'Dagelijkse correlatie tussen buitenlucht- en paneeltemperatuur',x:.5,xanchor:'center'},xaxis:{title:'Pearson-correlatie per dag',range:[-1,1],dtick:.5,gridcolor:'#edf1f0',zeroline:true,zerolinecolor:'#87949a'},yaxis:{title:'Paneel',categoryorder:'array',categoryarray:panels,autorange:'reversed'},showlegend:false},{...config});
   Plotly.newPlot(target,[
     {type:'scatter',mode:'lines+markers',name:'Alle uurparen',x:panels,y:[0.83,0.36,0.72,0.68,0.77,0.72,0.54,-0.42],line:{color:'#9aa8ad',width:2},marker:{color:'#9aa8ad',size:8},hovertemplate:'%{x}<br>Gepoolde r = %{y:.2f}<extra></extra>'},
     {type:'scatter',mode:'lines+markers',name:'Binnen-dag',x:panels,y:[0.83,0.74,0.72,0.73,0.77,0.75,0.73,0.46],line:{color:'#287a74',width:2.5},marker:{color:'#287a74',size:9},hovertemplate:'%{x}<br>Binnen-dag r = %{y:.2f}<extra></extra>'}
-  ],{...common,margin:{l:55,r:20,t:24,b:55},height:360,xaxis:{title:'Paneel',showgrid:false},yaxis:{title:'Pearson-correlatie r',range:[-0.6,1],dtick:0.2,gridcolor:'#e6eceb',zeroline:true,zerolinecolor:'#9aa8ad'},legend:{orientation:'h',x:.5,xanchor:'center',y:1.16},hovermode:'x unified'},config);
+  ],{...common,margin:{l:55,r:20,t:58,b:55},height:360,title:{text:'Gepoolde versus binnen-dagcorrelatie per paneel',x:.5,xanchor:'center'},xaxis:{title:'Paneel',showgrid:false},yaxis:{title:'Pearson-correlatie r',range:[-0.6,1],dtick:0.2,gridcolor:'#e6eceb',zeroline:true,zerolinecolor:'#9aa8ad'},legend:{orientation:'h',x:.5,xanchor:'center',y:1.16},hovermode:'x unified'},config);
 };
 </script>
 <script>
