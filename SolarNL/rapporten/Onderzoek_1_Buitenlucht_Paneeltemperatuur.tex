@@ -101,6 +101,23 @@ Een modeltemperatuur is een vereenvoudigde beschrijving van een module. De werke
 
 Een Pt100 registreert de temperatuur op de plek waar deze is aangebracht. Zonder bevestigde informatie over de sensorpositie kan deze lokale sensorwaarde niet automatisch worden beschouwd als de gemiddelde temperatuur van alle zonnecellen in de module. In dit onderzoek staat daarom de gemeten paneeltemperatuur centraal. De acht panelen worden afzonderlijk beschreven, zonder vooraf aan te nemen dat hun temperatuursensoren of modules onderling identiek zijn.
 
+\subsection{Dynamische warmtebalans en betekenis van de regressiehelling}
+
+De moduletemperatuur volgt uit een energiebalans. In vereenvoudigde vorm kan de verandering in opgeslagen warmte worden geschreven als
+\begin{equation}
+C_A\frac{dT_m}{dt}
+=(\alpha-\eta_{\mathrm{el}})G_{\mathrm{POA}}
+-h_c(v)(T_m-T_a)
+-\epsilon\sigma\left(T_{m,K}^{4}-T_{\mathrm{sky},K}^{4}\right)
+-q_{\mathrm{cond}},
+\label{eq:energy_balance}
+\end{equation}
+waarin (C_A) de warmtecapaciteit per oppervlak is, (alpha) de geabsorbeerde fractie van de instraling, (eta_{\mathrm{el}}) het elektrisch omgezette aandeel, (h_c(v)) de windafhankelijke convectiecoëfficiënt, (epsilon) de emissiviteit, (sigma) de constante van Stefan--Boltzmann en (q_{\mathrm{cond}}) de netto warmtegeleiding naar de constructie. In de stralingsterm zijn (T_{m,K}) en (T_{\mathrm{sky},K}) absolute temperaturen in kelvin. Deze balans maakt zichtbaar waarom dezelfde buitenluchttemperatuur niet noodzakelijk tot dezelfde paneeltemperatuur leidt: instraling, wind, uitstraling en warmteopslag kunnen verschillen [1], [2].
+
+Het Faiman-model is een stationaire, empirische benadering van deze energiebalans. Wanneer instraling en wind constant worden gehouden, volgt uit vergelijking~\ref{eq:faiman} dat een verandering van (1,^\circ\mathrm{C}) in (T_a) een verandering van (1,^\circ\mathrm{C}) in (T_m) voorspelt. De regressiehelling in dit onderzoek hoeft daarom niet gelijk aan 1 te zijn. In de veldmetingen veranderen de omstandigheden niet onafhankelijk: buitenluchttemperatuur kan samen oplopen met instraling, terwijl wind en thermische opslag eveneens variëren. De ongecorrigeerde helling vat die gezamenlijke variatie samen en is geen directe schatting van één afzonderlijk natuurkundig mechanisme.
+
+De warmtecapaciteit in vergelijking~\ref{eq:energy_balance} betekent bovendien dat het paneel niet onmiddellijk reageert op veranderende omstandigheden. Een paneel kan tijdens opwarming of afkoeling achterlopen op de buitenlucht. Uurgemiddelden verminderen korte fluctuaties, maar nemen deze thermische vertraging niet weg. Een vervolgmodel zou daarom naast gelijktijdige waarden ook vertraagde buitenlucht- en instralingsmetingen kunnen vergelijken. Met de huidige analyse is die vertraging niet afzonderlijk geschat.
+
 \subsection{Natuurkundige verwachting}
 
 Op grond van de warmtebalans en temperatuurmodellen wordt een positieve samenhang verwacht tussen buitenluchttemperatuur en paneeltemperatuur: wanneer de buitenlucht warmer is, zal ook de paneeltemperatuur naar verwachting hoger zijn, vooral wanneer instraling en warmteafvoer vergelijkbaar zijn. De theorie voorspelt niet dat de paneeltemperatuur bij elk meetpunt exact evenveel stijgt als de buitenluchttemperatuur. Veranderende instraling, wind, thermische vertraging en sensorplaatsing kunnen de waargenomen relatie mede bepalen. Deze verwachting vormt de basis voor de hypothese in hoofdstuk 3.
@@ -124,6 +141,12 @@ De analyse gebruikt de SolarNL-datasheet met paneeltemperatuurmetingen en de gel
 
 Per paneel zijn het hoofdkanaal en de alternatieve Pt100-tag op basis van hetzelfde paneelnummer gekoppeld. De beschikbare Pt100-metingen vallen in twee niet-overlappende perioden: 23 tot en met 28 oktober en 9 tot en met 17 november 2026. De waarden zijn per paneel naar uurgemiddelden geaggregeerd. Voor de correlatie- en regressieanalyse zijn per paneel 314 complete uurparen beschikbaar, verdeeld over 15 meetdagen. Tijden zijn in UTC verwerkt.
 
+\subsection{Dataverwerking en analyseeenheid}
+
+De tijdstempels van paneeltemperatuur en buitenluchttemperatuur zijn gekoppeld met een maximale afwijking van twee minuten. Daarna zijn de gekoppelde waarden per paneel naar uurgemiddelden geaggregeerd. Deze keuze beperkt de invloed van kleine tijdstempelverschillen en maakt de acht panelen onderling op dezelfde tijdschaal vergelijkbaar. De analyseeenheid is daarmee een paneel-uurpaar, niet een afzonderlijke ruwe sensorregistratie. Na selectie zijn 314 complete uurparen per paneel beschikbaar, verdeeld over 15 meetdagen.
+
+De meetperioden zijn niet aaneengesloten: de beschikbare Pt100-metingen vallen in de perioden 23--28 oktober en 9--17 november 2026. De koppeling van de hoofdkanaalmeting en alternatieve Pt100-tag is gebaseerd op het paneelnummer. Omdat de perioden niet overlappen, kan de analyse een vaste offset tussen beide tags niet rechtstreeks bepalen. De waarden boven (40,^\circ\mathrm{C}) in het buitenluchtkanaal zijn als foutkandidaat niet in de analysekolom opgenomen; de ruwe meetwaarde blijft behouden. Deze selectie is een datakwaliteitsbeslissing en moet bij een heranalyse expliciet worden gevarieerd om te bepalen of de uitkomsten ervan afhangen.
+
 \subsection{Correlatie en regressie}
 
 Pearson-correlatie \(r\) beschrijft de richting en sterkte van de lineaire samenhang tussen de buitenluchttemperatuur \(T_a\) en paneeltemperatuur \(T_m\) [4]. Spearman-correlatie \(\rho_s\) is aanvullend berekend op basis van de rangnummers van de waarnemingen; deze maat beschrijft of de variabelen doorgaans in dezelfde of tegengestelde richting veranderen, ook als het patroon niet rechtlijnig is [5].
@@ -134,6 +157,12 @@ T_{m,i}=\beta_0+\beta_1T_{a,i}+\varepsilon_i,
 \label{eq:results_model}
 \end{equation}
 waarin \(\beta_1\) de geschatte verandering in paneeltemperatuur per \(1\,^\circ\mathrm{C}\) verschil in buitenluchttemperatuur is en \(\varepsilon_i\) het residu aanduidt. De helling is ongecorrigeerd: instraling, wind en tijdstip zijn niet als verklarende variabelen in dit model opgenomen.
+
+\subsection{Reikwijdte van de regressiemodellen}
+
+De regressie in vergelijking~\ref{eq:results_model} is per paneel ongecorrigeerd: alleen de buitenluchttemperatuur is als verklarende variabele opgenomen. Tijdstip, instraling en wind zijn niet als covariaten gemodelleerd. Daarom beantwoorden de huidige correlaties en hellingen de eerste twee deelvragen, maar niet de derde deelvraag over een vergelijking vóór en na correctie.
+
+Voor die derde deelvraag is een lokale instralingsmeting alleen bruikbaar als de meetgrootheid, eenheid, tijdsdekking en kalibratie voldoende zijn vastgesteld en de meting op de paneelmetingen kan worden afgestemd. In de huidige analyse is geen dergelijke gevalideerde variabele opgenomen. Er wordt daarom geen gecorrigeerde helling gerapporteerd en er wordt niet geconcludeerd dat correctie voor tijdstip of instraling al is uitgevoerd. Dit onderdeel blijft open voor een volgende analyse.
 
 \subsection{Onzekerheidsbepaling}
 
@@ -182,7 +211,53 @@ PV8 heeft een negatieve correlatie en regressiehelling. Omdat de meetreeks extre
 
 In zeven van de acht paneelreeksen hangt een hogere gemeten buitenluchttemperatuur samen met een hogere gemeten paneeltemperatuur. De sterkte van die ruwe samenhang verschilt per paneel. Voor PV8 is de temperatuurreeks onvoldoende betrouwbaar om een inhoudelijke richting vast te stellen. Omdat de regressies niet corrigeren voor instraling, wind en tijdstip, laten de resultaten zien hoe de temperaturen in deze meetreeks samen veranderen, maar niet welk deel uitsluitend aan de buitenluchttemperatuur kan worden toegeschreven.
 
+\section{Discussie}
+
+\subsection{Interpretatie van de paneelspecifieke uitkomsten}
+
+Voor PV1 en PV3--PV7 zijn de Pearson- en Spearman-correlaties positief. De overeenstemming tussen beide maten wijst erop dat de positieve samenhang niet alleen zichtbaar is onder de aanname van een rechtlijnig patroon. PV2 laat eveneens een positieve samenhang zien, maar de correlaties zijn kleiner dan voor de meeste andere panelen. De regressiehellingen lopen voor PV1--PV7 uiteen van 0,60 tot 1,62 \(^\circ\mathrm{C}/^\circ\mathrm{C}\). De panelen vertonen binnen deze meetreeks dus geen identieke statistische respons.
+
+De Faiman-relatie geeft bij gelijke instraling en windsnelheid een helling van 1. De geobserveerde hellingen liggen daar zowel onder als boven. Dat verschil is niet op zichzelf bewijs voor een afwijkende materiaaleigenschap van een paneel: in deze velddata zijn instraling, wind, montage, thermische vertraging en mogelijke sensoroffsets niet constant gehouden of volledig gemodelleerd. De cijfers beschrijven daarom de gezamenlijke ontwikkeling van de gemeten temperaturen in de geselecteerde periode. Een vergelijking van hellingen tussen panelen als prestatieverschillen zou aanvullende controle van sensorplaatsing, kalibratie en gelijktijdige meetomstandigheden vereisen.
+
+Voor PV8 is de helling negatief en bevat de meetreeks extreme temperaturen tot ongeveer (97{,}4\, ^\circ\mathrm{C}). Dit patroon wijkt af van de overige reeksen en vraagt eerst om controle van sensor, bedrading, kanaaltoewijzing en ruwe tijdreeks. De uitkomst wordt daarom wel transparant getoond, maar niet als een geloofwaardige negatieve thermische respons uitgelegd. Een gevoeligheidsanalyse na technische controle is nodig voordat PV8 inhoudelijk kan worden vergeleken.
+
+\subsection{Onzekerheid en afhankelijkheid van waarnemingen}
+
+De 95\%-intervallen zijn met dagen als bootstrapblokken bepaald. Daarmee blijven uurmetingen van dezelfde dag bij elkaar tijdens het trekken van bootstrapsteekproeven. Dit is passender dan behandelen van alle 314 uurparen als onafhankelijk, omdat metingen binnen een dag gedeelde weersomstandigheden hebben. De intervallen weerspiegelen echter geen instrumentele onzekerheid of mogelijke tag-offsets. Ook zijn er slechts 15 meetdagen; de resampling kan de onzekerheid over andere seizoenen of weerssituaties niet oplossen. De intervallen moeten daarom gelezen worden als onzekerheid binnen de beschikbare dagen en analysemethode, niet als volledige onzekerheidsbegroting.
+
+De gerapporteerde hellingen zijn bovendien gevoelig voor de gekozen temporele aggregatie en dataselectie. Uurgemiddelden kunnen pieken afvlakken, terwijl de grens van twee minuten voor tijdkoppeling en de uitsluiting van een buitenluchttemperatuur boven (40\, ^\circ\mathrm{C}) invloed kunnen hebben op het aantal en de verdeling van de paren. Een robuuste vervolgversie rapporteert daarom een gevoeligheidsanalyse met alternatieve redelijke keuzes, zonder de oorspronkelijke waarden te overschrijven.
+
+\subsection{Beantwoording van de deelvragen}
+
+De eerste deelvraag wordt beantwoord met paneelspecifieke Pearson- en Spearman-correlaties. De tweede wordt beantwoord met ongecorrigeerde regressiehellingen en dagblok-bootstrapintervallen. Voor de derde deelvraag is de analyse nog niet uitgevoerd: de huidige regressies corrigeren niet voor tijdstip of instraling en bevatten geen gevalideerde lokale instralingsvariabele. De centrale vraag kan daarom op basis van deze versie alleen beschrijvend worden beantwoord. Een zelfstandige invloed van de buitenluchttemperatuur is niet geïsoleerd.
+
+\section{Conclusie}
+
+In de meetreeks van 23 oktober tot en met 17 november 2026 hangt de gemeten paneeltemperatuur bij zeven van de acht paneelreeksen positief samen met de buitenluchttemperatuur. Voor PV1--PV7 lopen de ongecorrigeerde regressiehellingen uiteen van 0,60 tot 1,62 \(^\circ\mathrm{C}/^\circ\mathrm{C}\). PV8 laat een negatieve uitkomst zien, maar de extreme temperatuurwaarden maken technische controle nodig voordat die uitkomst inhoudelijk kan worden geïnterpreteerd.
+
+De onderzoeksvraag kan daarmee voorlopig als volgt worden beantwoord: binnen de beschikbare meetreeks gaan hogere buitenluchttemperaturen voor zeven panelen samen met hogere paneeltemperaturen, maar de sterkte van dat verband verschilt per paneel. De analyse toont een associatie en geen geïsoleerd causaal effect. Doordat instraling en wind niet zijn meegenomen en meetperioden/tagvarianten niet overlappen, kan op basis van deze resultaten niet worden bepaald welk deel van de temperatuurverandering zelfstandig met de buitenluchttemperatuur samenhangt. De deelvraag over correctie voor tijdstip en instraling blijft onbeantwoord.
+
+\section{Aanbevelingen voor vervolgonderzoek}
+
+\begin{enumerate}
+    \item \textbf{Controleer de meetkanalen.} Controleer PV8 op sensorfunctie, bedrading, fysieke plaatsing en kanaaltoewijzing. Leg daarnaast de mapping tussen paneellabels, tags en sensoren vast.
+    \item \textbf{Meet sensoren gelijktijdig.} Laat de alternatieve Pt100-tags en het hoofdkanaal gedurende een overlappende periode meten. Vergelijk ze waar mogelijk met een referentiesensor, zodat offsets en verschillen in respons kunnen worden geschat.
+    \item \textbf{Valideer aanvullende weersvariabelen.} Leg van de lokale instralingsmeting de meetgrootheid, eenheid, kalibratie, tijdsdekking en oriëntatie vast. Neem windmetingen mee als die op dezelfde tijdschaal en locatie beschikbaar zijn.
+    \item \textbf{Voer een vooraf gespecificeerde multivariabele analyse uit.} Vergelijk per paneel een ongecorrigeerd model met modellen die tijdstip, gevalideerde instraling en eventueel wind opnemen. Controleer residuen, niet-lineariteit en temporele afhankelijkheid. Beschrijf de aangepaste helling als conditionele associatie; ook een gecorrigeerd observationeel model bewijst niet automatisch causaliteit.
+    \item \textbf{Vergroot de meetdekking en toets robuustheid.} Verzamel meer meetdagen en meerdere seizoenen. Herhaal de analyse met onderbouwde alternatieven voor aggregatie, tijdkoppeling en uitsluiting van uitschieters en rapporteer of conclusies veranderen.
+\end{enumerate}
+
 \begin{thebibliography}{9}
+\bibitem{faiman} D. Faiman, ``Assessing the outdoor operating temperature of photovoltaic modules,'' \textit{Progress in Photovoltaics: Research and Applications}, vol. 16, no. 4, pp. 307--315, 2008, doi: 10.1002/pip.813.
+\bibitem{king} D. L. King, E. E. Boyson, and J. A. Kratochvil, \textit{Photovoltaic Array Performance Model}, Sandia National Laboratories, SAND2004-3535, 2004, doi: 10.2172/919131.
+\bibitem{bailek} N. Bailek, K. Bouchouicha, M. A. Hassan, A. Slimani, and B. Jamil, ``Implicit regression-based correlations to predict the back temperature of PV modules in the arid region of south Algeria,'' \textit{Renewable Energy}, vol. 156, pp. 57--67, 2020, doi: 10.1016/j.renene.2020.04.073.
+\bibitem{nistcorr} NIST/SEMATECH, ``Correlation,'' \textit{e-Handbook of Statistical Methods}. [Online]. Available: \url{https://www.itl.nist.gov/div898/handbook/}. Accessed: Nov. 25, 2026.
+\bibitem{spearman} A. R. Samuh, ``A robust Spearman correlation coefficient permutation test,'' \textit{Communications in Statistics---Simulation and Computation}, 2022, doi: 10.1080/03610926.2022.2121144.
+\bibitem{nistreg} NIST/SEMATECH, ``Linear least squares regression'' and ``Computing confidence intervals,'' \textit{e-Handbook of Statistical Methods}. [Online]. Available: \url{https://www.itl.nist.gov/div898/handbook/}. Accessed: Nov. 25, 2026.
+\end{thebibliography}
+
+\end{document}
+
 \bibitem{faiman} D. Faiman, ``Assessing the outdoor operating temperature of photovoltaic modules,'' \textit{Progress in Photovoltaics: Research and Applications}, vol. 16, no. 4, pp. 307--315, 2008, doi: 10.1002/pip.813.
 \bibitem{king} D. L. King, E. E. Boyson, and J. A. Kratochvil, \textit{Photovoltaic Array Performance Model}, Sandia National Laboratories, SAND2004-3535, 2004, doi: 10.2172/919131.
 \bibitem{bailek} N. Bailek, K. Bouchouicha, M. A. Hassan, A. Slimani, and B. Jamil, ``Implicit regression-based correlations to predict the back temperature of PV modules in the arid region of south Algeria,'' \textit{Renewable Energy}, vol. 156, pp. 57--67, 2020, doi: 10.1016/j.renene.2020.04.073.
