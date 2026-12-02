@@ -257,13 +257,13 @@ window.initSolarNLEDA=function(){
     Plotly.react('edaSelectedTime',[
       {type:'scatter',mode:'lines',name:'Buitenlucht',x:D.times,y:D.air,line:{color:'#87949a',width:1.8},hovertemplate:'%{x}<br>Buitenlucht: %{y:.2f} °C<extra></extra>'},
       {type:'scatter',mode:'lines+markers',name:'Paneel',x:D.times,y:D.panels[p].y,line:{color:'#287a74',width:1.8},marker:{color:'#287a74',size:4},hovertemplate:'%{x}<br>'+p+': %{y:.2f} °C<extra></extra>'}
-    ],{...common,margin:{l:50,r:12,t:50,b:70},title:{text:p+' · temperatuur door de tijd',x:.5,xanchor:'center'},xaxis:{...axisDate,title:'Datum',nticks:8},yaxis:{title:'Temperatuur (°C)',gridcolor:'#edf1f0'},legend:{orientation:'h',x:.5,xanchor:'center',y:1.18},hovermode:'x'},config);
+    ],{...common,margin:{l:50,r:12,t:15,b:70},xaxis:{...axisDate,title:'Datum',nticks:8},yaxis:{title:'Temperatuur (°C)',gridcolor:'#edf1f0'},legend:{orientation:'h',x:.5,xanchor:'center',y:1.18},hovermode:'x'},config);
     const x=D.air,y=D.panels[p].y;
     const xmin=Math.min(...x),xmax=Math.max(...x),fitX=[xmin,xmax],fitY=fitX.map(v=>D.panels[p].intercept+D.panels[p].slope*v);
     Plotly.react('edaSelectedScatter',[
       {type:'scatter',mode:'markers',name:'Uurparen',x,y,marker:{color:'#287a74',size:7,opacity:.58},customdata:D.times,hovertemplate:'%{customdata}<br>Buitenlucht %{x:.2f} °C<br>Paneel %{y:.2f} °C<extra></extra>'},
       {type:'scatter',mode:'lines',name:'Lineaire fit',x:fitX,y:fitY,line:{color:'#c78d36',width:2.5},hoverinfo:'skip'}
-    ],{...common,margin:{l:55,r:12,t:50,b:65},title:{text:p+' · buitenlucht tegenover paneeltemperatuur',x:.5,xanchor:'center'},xaxis:{title:'Buitenluchttemperatuur (°C)',gridcolor:'#edf1f0'},yaxis:{title:'Paneeltemperatuur (°C)',gridcolor:'#edf1f0'},showlegend:false,annotations:[{xref:'paper',yref:'paper',x:.98,y:.98,xanchor:'right',yanchor:'top',text:'r = '+D.panels[p].pearson.toFixed(2),showarrow:false,font:{size:13,color:'#19384a'}}]},config);
+    ],{...common,margin:{l:55,r:12,t:15,b:65},xaxis:{title:'Buitenluchttemperatuur (°C)',gridcolor:'#edf1f0'},yaxis:{title:'Paneeltemperatuur (°C)',gridcolor:'#edf1f0'},showlegend:false,annotations:[{xref:'paper',yref:'paper',x:.98,y:.98,xanchor:'right',yanchor:'top',text:'r = '+D.panels[p].pearson.toFixed(2),showarrow:false,font:{size:13,color:'#19384a'}}]},config);
   }
   renderPanel(selected);
   Plotly.newPlot('edaExcessPlot',panels.map(p=>box(p,D.panels[p].y.map((v,i)=>v-D.air[i]))),{...common,margin:{l:55,r:16,t:50,b:65},title:{text:'Temperatuurverschil tussen paneel en buitenlucht',x:.5,xanchor:'center'},xaxis:{title:'Paneel',tickangle:-20},yaxis:{title:'Paneel − buitenlucht (°C)',gridcolor:'#edf1f0',zeroline:true,zerolinecolor:'#87949a'},showlegend:false},{...config});
