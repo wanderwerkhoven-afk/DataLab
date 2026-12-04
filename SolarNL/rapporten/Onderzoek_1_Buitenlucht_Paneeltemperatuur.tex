@@ -436,47 +436,72 @@ De data ondersteunen een positieve binnen-dagassociatie voor de onderzochte meet
 
 \section{Discussie}
 
-Tabel~\ref{tab:hypothesis-review} vat de uitkomsten per hypothese samen. Deze beoordeling is gebaseerd op richting, consistentie over dagen en de gevoeligheid voor aggregatie; zij is geen formele hypothesetoets.
+De resultaten beantwoorden de onderzoeksvraag niet met één universele relatie voor alle panelen. De richting hangt af van de analyseeenheid: over alle meetdagen is de correlatie positief voor PV1--PV7 en negatief voor PV8, terwijl de daggecentreerde correlatie voor alle acht panelen positief is. De figuren laten daarmee zowel een terugkerend binnen-dagpatroon als gevoeligheid voor dag- en periodeverschillen zien. Hieronder worden de drie hypotheses afzonderlijk beoordeeld en worden de fysische en statistische grenzen van die interpretatie besproken.
 
 \begin{table}[htbp]
 \centering
-\caption{Beoordeling van de vooraf geformuleerde verwachtingen.}
+\caption{Beoordeling van de hypotheses op basis van de resultaten en de beperkingen van de meetreeks.}
 \label{tab:hypothesis-review}
 \small
 \begin{tabularx}{\textwidth}{l X X}
 \toprule
 Hypothese & Bevinding & Beoordeling \\
 \midrule
-H1: binnen-dagrelatie positief & Alle daggecentreerde correlaties waren positief; na uurcorrectie bleven PV1--PV7 positief. & Beschrijvend ondersteund; PV8 blijft technisch onzeker. \\
-H2: positief op meeste dagen & Per paneel waren 12--15 van de 15 dagcorrelaties positief. & Ondersteund als patroon in deze meetreeks. \\
-H3: aggregatie kan uitkomst wijzigen & PV8 veranderde van een negatieve gepoolde naar een positieve daggecentreerde correlatie; ook PV2 en PV7 verschilden. & Ondersteund; oorzaak is niet identificeerbaar met deze gegevens. \\
+H1: positieve binnen-dagrelatie & De daggecentreerde correlatie is voor elk paneel positief (\(r_W=0{,}46\) tot \(0{,}83\)). De UTC-uurgecorrigeerde hellingen zijn positief voor PV1--PV7, maar negatief voor PV8. & Beschrijvend ondersteund. Voor PV8 is de fysische interpretatie onzeker door extreme waarden en periodeverschillen. \\
+H2: positieve relatie op de meeste dagen & Per paneel waren 12--15 van de 15 dagcorrelaties positief. & Ondersteund voor de waargenomen meetdagen; dit toont geen generaliseerbaarheid naar andere seizoenen. \\
+H3: afhankelijkheid van aggregatie & Vooral PV8 verandert van een negatieve gepoolde naar een positieve daggecentreerde associatie. Ook voor PV2 en PV7 verschillen de gepoolde en binnen-dagcorrelaties. & Ondersteund als aggregatiegevoeligheid. De oorzaak kan met deze meetreeks niet worden geïdentificeerd. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
+\subsection{H1: de binnen-dagrelatie en de fysische verwachting}
 
-\subsection{Interpretatie in het licht van de warmtebalans}
+H1 voorspelde dat binnen een meetdag een hogere buitenluchttemperatuur samengaat met een hogere paneeltemperatuur. De daggecentreerde correlaties zijn voor alle acht panelen positief, met waarden tussen \(0{,}46\) en \(0{,}83\). Voor PV1--PV7 blijft ook de helling positief nadat verschillen tussen UTC-uren zijn verwijderd; de bijbehorende 95\%-dagblokintervallen liggen boven nul. Dit ondersteunt de verwachte richting in de waargenomen meetreeks. Het resultaat is sterker dan een enkelvoudige gepoolde correlatie, omdat het laat zien dat een positieve samenhang ook zichtbaar blijft wanneer verschillen tussen daggemiddelden apart worden behandeld.
 
-De gepoolde correlaties voor PV1--PV7 hebben de verwachte positieve richting en de binnen-dagcorrelaties zijn voor alle panelen positief. Dit patroon is consistent met de conditionele verwachting uit de warmtebalans: bij vergelijkbare instraling en warmteafvoer vormt een hogere buitenluchttemperatuur een hoger thermisch uitgangsniveau voor de module. Consistentie met een fysisch model is hier ondersteunend bewijs, geen identificatie van het afzonderlijke effect van buitenlucht. De gegevens laten echter ook zien dat daggemiddelden ertoe doen. De sterkere binnen-dagcorrelaties voor PV2 en PV7 en vooral de tekenomslag bij PV8 tonen dat één gepoolde correlatie niet hetzelfde beschrijft als de relatie binnen een dag.
+Die richting is kwalitatief verenigbaar met de warmtebalans van een PV-module. In het Faiman-model is de moduletemperatuur gelijk aan de buitenluchttemperatuur plus een temperatuurtoename die afhangt van instraling en warmteafvoer door wind \cite{faiman}. Bij gelijke instraling en windsnelheid geeft het model dus een positieve, conditionele relatie met de buitenlucht. Overzichten van PV-temperatuurmodellen beschrijven eveneens buitenluchttemperatuur, instraling en wind als gezamenlijke bepalende variabelen \cite{skoplaki}. Bailek et al. gebruikten buitenluchttemperatuur en globale instraling samen om de achtertemperatuur van modules te modelleren \cite{bailek}. Hun metingen vonden plaats in een heet, droog klimaat en betreffen een andere meetopstelling; die studie ondersteunt daarom de relevantie van de variabelen, maar valideert niet de waarden uit het Solar Field.
 
-De stationaire Faiman-relatie geeft onder constante instraling en wind een conditionele helling van één. De gepoolde hellingen van PV1--PV7 lopen van 0,60 tot 1,62; na correctie voor UTC-uur liggen de puntschattingen tussen 0,29 en 1,36 en lagen alle 95\%-dagblokintervallen boven nul. De daggecentreerde hellingen liggen tussen 1,83 en 2,68, maar deze laatste hellingen hebben in dit verslag geen apart bootstrapinterval en zijn daarom niet als significantietoets gebruikt. Geen van beide schattingen is rechtstreeks vergelijkbaar met de conditionele theoretische helling: het veldmodel houdt instraling en wind niet constant, en de daggecentreerde analyse verwijdert alleen daggemiddelden. De verschillen kunnen dus voortkomen uit samen veranderende weersvariabelen, thermische traagheid, montage of sensoreigenschappen. Ze vormen geen bewijs dat de panelen verschillende intrinsieke thermische prestaties hebben.
+De hellingen uit dit onderzoek zijn geen directe meting van de thermische materiaaleigenschappen van de modules. De ongecorrigeerde hellingen van PV1--PV7 liggen tussen \(0{,}60\) en \(1{,}62\,^\circ\mathrm{C}/^\circ\mathrm{C}\); na correctie voor UTC-uur liggen ze tussen \(0{,}29\) en \(1{,}36\,^\circ\mathrm{C}/^\circ\mathrm{C}\). De conditionele helling van één uit het stationaire Faiman-model is alleen te verwachten wanneer instraling, wind en overige relevante omstandigheden gelijk blijven. Dat was in deze veldmetingen niet het geval. Een verschil met één weerlegt het model dus niet; het laat zien dat de waargenomen regressiehelling ook samenhang bevat met niet-gecontroleerde weersvariatie en de meetopstelling.
 
-\subsection{PV8 en de invloed van periodeverschillen}
+De daggecentreerde hellingen liggen nog hoger, tussen \(1{,}83\) en \(2{,}68\,^\circ\mathrm{C}/^\circ\mathrm{C}\). Deze hellingen beschrijven de covariatie van afwijkingen binnen dezelfde dag, nadat voor iedere dag de gemiddelden zijn verwijderd. Ze hebben geen afzonderlijk bootstrapinterval en zijn daarom niet als toets op een fysische parameter gebruikt. Een mogelijke verklaring voor de grotere waarden is dat veranderingen in buitenlucht binnen een dag tegelijk optreden met veranderingen in instraling of andere omstandigheden. Omdat deze covariaten niet in het model zijn opgenomen, kan hun bijdrage niet worden gescheiden. Het verschil tussen deze hellingen en de Faiman-verwachting is dus een aanwijzing dat een eenvoudig lineair verband de volledige warmtebalans niet beschrijft.
 
-PV8 vraagt een afzonderlijke interpretatie. De gepoolde helling is negatief (\(-1{,}75\)), maar de daggecentreerde correlatie is positief (\(0{,}46\)) en 12 van de 15 dagcorrelaties zijn positief. Tegelijk bevat PV8 extreme waarden van ongeveer \(-10{,}1\) tot \(97{,}4\,^\circ\mathrm{C}\), en verschillen de periodemiddelen sterk. De gegevens ondersteunen daarom geen negatieve fysische respons. Een offset tussen tags is een mogelijke verklaring, maar kan niet worden vastgesteld zonder overlappende metingen en sensorcontrole.
+\subsection{H2: consistentie tussen afzonderlijke meetdagen}
 
-\subsection{Aannames, onzekerheid en reikwijdte}
+H2 voorspelde dat de positieve relatie niet uitsluitend door één meetdag zou worden veroorzaakt. Die verwachting wordt descriptief ondersteund: voor elk paneel is de dagcorrelatie op minstens 12 van de 15 meetdagen positief. PV1, PV2 en PV7 hebben 15 positieve dagen; PV3--PV6 hebben 14; PV8 heeft er 12. Het patroon komt dus terug op meerdere dagen en wordt niet alleen door één uitschieter of één dag bepaald.
 
-De EDA ondersteunt een positieve binnen-dagassociatie, maar bevestigt geen lineair model. De verschillen tussen Pearson- en Spearman-correlaties, de extreme PV8-waarden en de periodestructuur maken inspectie van residuen, invloedrijke waarnemingen en mogelijke niet-lineariteit noodzakelijk. Die diagnostiek is in deze analyse niet uitgevoerd. Ook zijn instraling, wind en tijdstip niet als verklarende variabelen opgenomen; een causale interpretatie is daarmee niet gerechtvaardigd.
+De dagcorrelaties verschillen wel in precisie. Niet elke kalenderdag bevat een volledig etmaal aan uurparen; de gedeeltelijke dagen zijn zichtbaar in de meetdekking. Een correlatie gebaseerd op minder uren kan sterker door enkele waarnemingen worden bepaald dan een correlatie op een volledige dag. Bovendien zijn de dagen niet uit verschillende seizoenen of onafhankelijke locaties getrokken: ze komen uit twee meetvensters in oktober en november. H2 is daarom ondersteund voor de beschikbare dagen, maar niet als algemene wet voor andere weersituaties of seizoenen.
 
-De 95\%-dagblok-bootstrapintervallen houden uurmetingen van dezelfde dag bij elkaar. De aanpak voorkomt dat de 314 uurparen als volledig onafhankelijke dagen worden behandeld, maar de resampling is gebaseerd op slechts 15 dagen. De intervallen omvatten bovendien geen kalibratie-, resolutie- of montageonzekerheid en corrigeren niet voor eventuele offsets tussen de Pt100-tags. De resultaten gelden daarom voor deze geselecteerde meetdagen en analysemethode, niet voor andere seizoenen of locaties.
+De literatuur ondersteunt de fysische verwachting van een positieve binnen-dagrelatie, maar biedt geen basis om te voorspellen dat precies 12, 14 of 15 van deze 15 dagen positief moeten zijn. Dat aantal is een empirische eigenschap van deze meetreeks. De literatuur helpt verklaren waarom de richting plausibel is; de herhaling over dagen moet uit de eigen metingen blijken.
 
-\subsection{Beantwoording van de deelvragen}
+\subsection{H3: verschil tussen gepoolde en binnen-dagrelaties}
+
+H3 stelde dat de gepoolde relatie kan afwijken van de relatie binnen dagen. Dat gebeurt duidelijk bij PV8: de gepoolde Pearson-correlatie is \(-0{,}42\), terwijl de daggecentreerde correlatie \(0{,}46\) is en 12 van de 15 dagcorrelaties positief zijn. Ook bij PV2 en PV7 is de gepoolde correlatie merkbaar lager dan de daggecentreerde correlatie. De conclusie verandert dus wanneer de vraag verschuift van “hoe bewegen alle meetpunten samen?” naar “hoe bewegen afwijkingen binnen dezelfde dag samen?”
+
+Dit verschil moet niet worden opgevat als bewijs dat één van beide correlaties fout is. De gepoolde correlatie combineert variatie binnen dagen met verschillen tussen daggemiddelden en meetperioden. Dagcentrering verwijdert de daggemiddelden en schat daarmee een andere associatie. Dat relaties na samenvoegen kunnen afwijken van relaties binnen groepen is een bekend statistisch probleem bij aggregatie \cite{simpson}. De oorspronkelijke behandeling van Simpson gaat over interacties in contingentietabellen; de vergelijking hier betreft continue temperaturen. Daarom wordt in dit verslag gesproken van aggregatiegevoeligheid en een tekenomslag, niet van een formeel aangetoonde Simpson-paradox.
+
+De correctie voor UTC-uur geeft een tweede gevoeligheidsanalyse. De puntschattingen voor PV1--PV7 worden kleiner na uurcorrectie, maar blijven positief en hun intervallen liggen boven nul. Dit laat zien dat een deel van de ruwe samenhang samenvalt met systematische verschillen tussen tijdstippen, terwijl een positieve associatie in deze analyse overblijft. De correctie verwijdert echter alleen het gemiddelde niveauverschil tussen UTC-uren. Ze corrigeert niet voor instraling, wind, wolken, thermische vertraging of sensoroffset. Daarom kan niet worden geconcludeerd dat de resterende helling het zelfstandige effect van buitenlucht is.
+
+\subsection{PV8: onverwachte waarden en mogelijke meetketeninvloed}
+
+PV8 wijkt op meerdere manieren af van PV1--PV7. De paneeltemperatuur loopt uiteen van ongeveer \(-10{,}1\) tot \(97{,}4\,^\circ\mathrm{C}\), de gepoolde helling is negatief en de gepoolde correlatie verandert van teken na dagcentrering. Tegelijk zijn 12 van de 15 afzonderlijke dagcorrelaties positief. De negatieve gepoolde relatie beschrijft dus niet het meest voorkomende dagpatroon.
+
+Ook de gemiddelden verschillen sterk tussen de twee meetperioden. In de eerste periode was het gemiddelde van de PV8-paneeltemperatuur \(-4{,}15\,^\circ\mathrm{C}\) tegenover \(16{,}26\,^\circ\mathrm{C}\) voor de buitenlucht; in de tweede periode waren die gemiddelden respectievelijk \(18{,}03\,^\circ\mathrm{C}\) en \(10{,}47\,^\circ\mathrm{C}\). De hoofd- en alternatieve Pt100-tagfamilies kwamen in verschillende, niet-overlappende perioden voor. Periode, tagfamilie en weersomstandigheden zijn daardoor met elkaar verstrengeld. Een verschuiving in de sensoroffset of kanaaltoewijzing is een mogelijke verklaring, maar de beschikbare gegevens kunnen die niet onderscheiden van werkelijke temperatuurvariatie.
+
+De PV8-uitkomst kan daarom niet worden gebruikt als bewijs dat het paneel fysisch afkoelt wanneer de buitenlucht warmer wordt. Evenmin is er voldoende informatie om de extreme meetwaarde als een meetfout te verwijderen: daarvoor ontbreken onafhankelijke referentiemetingen en een vooraf vastgelegde uitschieterregel. De juiste interpretatie is dat PV8 een datakwaliteits- en validatievraag oproept. Een volgende meting moet de tagtoewijzing controleren en hoofd- en alternatieve sensor gelijktijdig vergelijken met een gekalibreerde referentiesensor. Pas daarna kan worden beoordeeld of PV8 inhoudelijk met de andere panelen kan worden vergeleken.
+
+\subsection{Betrouwbaarheid, modelaannames en reikwijdte}
+
+De dagblok-bootstrap houdt rekening met het feit dat uurparen binnen een dag geen onafhankelijke replicaten zijn. De intervallen beschrijven echter alleen de variatie die ontstaat wanneer de beschikbare 15 dagen opnieuw worden getrokken. Ze omvatten geen onzekerheid door kalibratie, resolutie, sensorbevestiging, kanaaloffset of selectie van de tijdkoppeling. Met 15 blokken blijven de intervallen bovendien gevoelig voor welke dagen in de steekproef zitten. Ze zijn geen volledige onzekerheidsbegroting voor de fysische temperatuurrespons.
+
+De regressies veronderstellen een lineaire samenvatting van het verband. De scatterplots tonen spreiding en extreme waarden, maar in dit onderzoek zijn residuen, invloedrijke waarnemingen, heteroscedasticiteit en autocorrelatie niet systematisch onderzocht. De resultaten kunnen daarom niet worden gebruikt om te beweren dat een lineair model alle temperatuurvariatie adequaat verklaart. Evenmin is het Faiman-model met de Solar Field-data gekalibreerd of gevalideerd: het wordt gebruikt om de verwachte richting en de relevante warmtebalans te bespreken, niet als voorspeller die hier tegen metingen is getest.
+
+De acht panelen delen dezelfde buitenluchttemperatuurmetingen en zijn dus geen acht onafhankelijke weersituaties. Daarnaast ontbreken gevalideerde instralings- en windmetingen in deze analyse, en zijn de tagperioden niet gelijktijdig. De verschillen in helling tussen panelen zijn daarom geen rangorde van intrinsieke thermische prestaties. De sterkste conclusie blijft beperkt tot deze 314 uurparen per paneel uit 15 meetdagen en de beschreven analysemethoden.
+
+\subsection{Antwoord op de deelvragen en hypothesen}
 
 \begin{enumerate}
-    \item De gepoolde correlatie is positief voor PV1--PV7 en negatief voor PV8. De correlaties en regressiehellingen verschillen per paneel.
-    \item Na dagcentrering zijn alle acht correlaties positief. De afzonderlijke dagcorrelaties zijn positief op 12 tot 15 van de 15 dagen. PV8 laat zien dat tussen-dagvariatie de gepoolde uitkomst sterk kan veranderen.
-    \item De positieve richting van de binnen-dagrelatie wordt door de data ondersteund. Lineariteit, kanaalvergelijkbaarheid, afwezigheid van confounding en causaliteit worden niet aangetoond.
+    \item De gepoolde relatie is positief voor PV1--PV7 en negatief voor PV8. De correlaties en hellingen verschillen per paneel, maar deze verschillen kunnen niet rechtstreeks aan paneeleigenschappen worden toegeschreven.
+    \item Na dagcentrering zijn alle correlaties positief; op 12--15 van de 15 dagen is de dagcorrelatie per paneel positief. H1 en H2 worden daarmee descriptief ondersteund voor de waargenomen meetreeks. De interpretatie van PV8 blijft onzeker.
+    \item De hellingen voor PV1--PV7 blijven positief na UTC-uurcorrectie, maar worden kleiner. De gepoolde en binnen-dagrelaties verschillen vooral bij PV8. H3 wordt ondersteund als aggregatiegevoeligheid; de oorzaak is met deze gegevens niet vast te stellen.
 \end{enumerate}
 
 \section{Conclusie}
@@ -507,8 +532,5 @@ De resultaten beantwoorden de onderzoeksvraag als volgt: over alle meetdagen is 
 \bibitem{nistreg} NIST/SEMATECH, ``Linear least squares regression'' and ``Computing confidence intervals,'' \textit{e-Handbook of Statistical Methods}. [Online]. Available: \url{https://www.itl.nist.gov/div898/handbook/}. Accessed: Nov. 25, 2026.
 \bibitem{pvmet500} RainWise, \textit{PVmet-500 Weather Station: User Manual}. Bar Harbor, ME: RainWise, Inc. Beschrijving geraadpleegd voor de productfamilie; de exacte configuratie van de geïnstalleerde unit is niet vastgelegd.
 \end{thebibliography}
-
-\section*{Verantwoording AI-gebruik}
-Bij het structureren en redigeren van dit verslag en bij het opstellen van een reproduceerbare analysecode is generatieve AI gebruikt. De meetgegevens en interpretaties zijn gebaseerd op de projectbestanden; de auteur blijft verantwoordelijk voor controle van bronverwijzingen, berekeningen, apparatuurgegevens en de definitieve tekst. Ontbrekende productspecificaties zijn expliciet als onbekend gemarkeerd.
 
 \end{document}
