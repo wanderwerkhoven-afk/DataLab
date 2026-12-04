@@ -519,12 +519,28 @@ De resultaten beantwoorden de onderzoeksvraag als volgt: over alle meetdagen is 
 
 \section{Aanbevelingen voor vervolgonderzoek}
 
+De huidige analyse wijst op een positieve binnen-dagrelatie voor PV1--PV7, maar laat ook zien dat de gepoolde uitkomst gevoelig kan zijn voor dag- en periodeverschillen. Vooral PV8 vraagt om technische verificatie voordat de meetreeks fysisch kan worden geïnterpreteerd. Een vervolgonderzoek kan daarom het beste beginnen met controle van de meetketen en daarna de meetopstelling uitbreiden.
+
 \begin{enumerate}
-    \item \textbf{Controleer PV8 en de kanaalmapping.} Verifieer sensor, bedrading, positie en tagtoewijzing aan de hand van de meetopstelling.
-    \item \textbf{Meet tags gelijktijdig.} Laat hoofd- en alternatieve Pt100-kanalen gedurende dezelfde periode meten en vergelijk ze met een referentiesensor om offsets en responstijdverschillen te bepalen.
-    \item \textbf{Registreer instraling en wind.} Meet instraling in het paneelvlak en windsnelheid op dezelfde tijdschaal als de paneeltemperatuur; documenteer kalibratie, locatie en oriëntatie.
-    \item \textbf{Toets de modelaannames.} Inspecteer residuen, invloedrijke punten, niet-lineariteit en temporele afhankelijkheid. Vergelijk daarna een ongecorrigeerd model met fysisch gemotiveerde modellen met gevalideerde covariaten.
-    \item \textbf{Vergroot de meetdekking.} Verzamel meer meetdagen en meerdere seizoenen en voer gevoeligheidsanalyses uit voor tijdkoppeling, aggregatie en uitschieterselectie.
+    \item \textbf{Controleer PV8 en de kanaalmapping.}
+    
+    De PV8-reeks bevat temperaturen van circa $-10{,}1$ tot $97{,}4\, ^\circ\mathrm{C}$ en de gepoolde correlatie heeft een andere richting dan de daggecentreerde correlatie. Deze waarden zijn aanleiding voor controle, maar zonder onafhankelijke referentie kunnen ze niet zonder meer als meetfouten worden verwijderd. Vergelijk de tags in de data-export met het fysieke aansluitschema en de meetopstelling. Leg per kanaal vast welk paneel en welke sensor erbij horen, waar de sensor is gemonteerd, hoe deze is bevestigd en welke loggeringang is gebruikt. Controleer daarnaast bedrading, connectoren, loggerinstellingen, eenheden en tijdstempels. Bewaar de ruwe waarden en documenteer eventuele correcties afzonderlijk, zodat de analyse achteraf herleidbaar blijft.
+
+    \item \textbf{Meet de hoofd- en alternatieve Pt100-tags gelijktijdig.}
+    
+    De tagfamilies zijn in verschillende, niet-overlappende meetperioden gebruikt. Daardoor zijn een mogelijk sensorverschil en een verschil tussen perioden met deze dataset niet van elkaar te onderscheiden. Laat beide kanalen gedurende een overlappende periode meten. Plaats de sensoren waar mogelijk naast elkaar op hetzelfde representatieve meetvlak en vergelijk ze ook met een gekalibreerde referentiesensor. Meet onder uiteenlopende dag- en weersomstandigheden, zodat niet alleen een vaste offset maar ook verschillen in respons en temperatuurbereik zichtbaar kunnen worden. Rapporteer per kanaal het gemiddelde verschil, de spreiding van dat verschil en de respons op temperatuurveranderingen. Zo kan worden vastgesteld of de tags onderling vergelijkbaar zijn voordat hun gegevens worden samengevoegd.
+
+    \item \textbf{Registreer instraling en wind synchroon met de temperatuur.}
+    
+    Paneeltemperatuur wordt niet alleen door de buitenlucht bepaald: instraling levert energie aan de module en wind beïnvloedt de warmteafvoer. Meet daarom de instraling in het vlak van de modules en de windsnelheid nabij de meetopstelling, naast de buitenlucht- en paneeltemperatuur. Leg locatie, hoogte, oriëntatie, meetfrequentie, kalibratie en eventuele afscherming van de buitentemperatuursensor vast. Synchroniseer alle tijdstempels en documenteer tijdzone en eventuele klokcorrecties. Alleen met tijdsynchrone en gevalideerde covariaten kan worden onderzocht hoeveel van de paneeltemperatuurvariatie met buitenlucht samenhangt wanneer instraling en wind statistisch worden meegenomen.
+
+    \item \textbf{Toets de modelaannames en vergelijk passende modellen.}
+    
+    Begin met inspectie van de tijdreeksen, residuen en invloedrijke waarnemingen. Beoordeel of een lineair verband aannemelijk is, of de residuen systematische patronen vertonen en in hoeverre uurmetingen binnen een dag temporeel afhankelijk zijn. Leg vooraf vast hoe met ontbrekende waarden en mogelijke uitschieters wordt omgegaan; rapporteer daarnaast gevoeligheidsanalyses waarin redelijke alternatieve keuzes worden vergeleken. Zet vervolgens een ongecorrigeerd regressiemodel naast modellen met dag- of UTC-uurcorrectie en een fysisch gemotiveerd model met gevalideerde instraling en wind. Beoordeel verschillen in schattingen samen met modeldiagnostiek en onzekerheidsintervallen. Een betere passing alleen is onvoldoende om een causaal effect te claimen.
+
+    \item \textbf{Vergroot de meetdekking en toets de gevoeligheid van de conclusies.}
+    
+    Verzamel gegevens gedurende meer onafhankelijke meetdagen en meerdere seizoenen, met gelijktijdige metingen van alle modules en sensorkanalen. Zorg dat perioden elkaar overlappen, zodat paneel-, sensor- en periode-effecten niet volledig samenvallen. Bepaal de benodigde meetduur op basis van de verwachte spreiding tussen dagen en de precisie die voor de hellingen nodig is; een groter aantal uurwaarden op slechts enkele dagen vervangt geen grotere variatie aan onafhankelijke meetdagen. Herhaal de analyse met alternatieve tijdvensters voor het koppelen van metingen, met verschillende aggregatieniveaus en met vooraf onderbouwde uitsluitingsregels. Rapporteer of hoofdconclusies bij die keuzes stabiel blijven en begrens de interpretatie tot de omstandigheden die daadwerkelijk zijn gemeten.
 \end{enumerate}
 
 \begin{thebibliography}{10}
