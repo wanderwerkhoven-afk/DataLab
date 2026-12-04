@@ -382,42 +382,6 @@ De puntenwolken van PV1--PV7 laten overwegend een stijgende relatie zien. De cor
 
 PV8 wijkt af van de overige panelen. De gepoolde correlatie is negatief (\(r=-0{,}42\)) en de spreiding bevat waarden tot ongeveer \(97\,^\circ\mathrm{C}\). Figuur~\ref{fig:result-pv8} laat zien waar die metingen in de tijd liggen. Deze uitkomst wordt daarom niet geïnterpreteerd als een negatieve fysische respons van een PV-module.
 
-\subsection{Variatie tussen meetdagen}
-
-Een gepoolde correlatie kan verschillen tussen meetdagen verbergen. Tabel~\ref{tab:within-day} vergelijkt daarom de Pearson-correlatie over alle uurparen met de correlatie na dagcentrering. De laatste kolom telt op hoeveel afzonderlijke dagen de dagcorrelatie positief was. Figuur~\ref{fig:result-daily} toont de correlatie voor iedere paneel-dagcombinatie afzonderlijk.
-
-\begin{table}[htbp]
-\centering
-\caption{Gepoolde en daggecentreerde associaties op basis van 314 uurparen per paneel en 15 meetdagen.}
-\label{tab:within-day}
-\small
-\begin{tabular}{lrrrr}
-\toprule
-Paneel & Gepoold \(r\) & Binnen-dag \(r_W\) & \(\beta_W\) & Positieve dagcorrelaties \\
-\midrule
-PV1 & 0,83 & 0,83 & 1,83 & 15/15 \\
-PV2 & 0,36 & 0,74 & 2,33 & 15/15 \\
-PV3 & 0,72 & 0,72 & 2,68 & 14/15 \\
-PV4 & 0,68 & 0,73 & 2,61 & 14/15 \\
-PV5 & 0,77 & 0,77 & 2,37 & 14/15 \\
-PV6 & 0,72 & 0,75 & 2,58 & 14/15 \\
-PV7 & 0,54 & 0,73 & 2,34 & 15/15 \\
-PV8 & \(-0,42\) & 0,46 & 2,34 & 12/15 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{resultaten/figuur_resultaten_6_3_dagcorrelaties.pdf}
-\caption{Pearson-correlatie tussen buitenlucht- en paneeltemperatuur per meetdag en per paneel. Elk punt vertegenwoordigt één dag; de gestreepte lijn markeert \(r=0\). De datums op de horizontale as zijn UTC-datums.}
-\label{fig:result-daily}
-\end{figure}
-
-Alle daggecentreerde correlaties zijn positief. Ook per afzonderlijke dag is de correlatie meestal positief: afhankelijk van het paneel op 12 tot 15 van de 15 meetdagen. Dat patroon ondersteunt H1 en H2 voor deze meetreeks. PV8 heeft met 12 positieve dagen de minst consistente dag-tot-dagrelatie, maar de gepoolde negatieve correlatie wordt niet door de meeste afzonderlijke dagen gedragen. Bij PV2 en PV7 is het verschil tussen de gepoolde en binnen-dagcorrelatie eveneens duidelijk. Dit laat zien dat een verband berekend over alle meetdagen niet zonder meer hetzelfde beschrijft als de dagelijkse samenhang.
-
-De gemiddelde meetomstandigheden verschillen bovendien tussen de twee perioden. In de eerste periode (23--28 oktober; 119 uurparen) was de gemiddelde buitenluchttemperatuur \(16{,}26\,^\circ\mathrm{C}\); in de tweede periode (9--17 november; 195 uurparen) was deze \(10{,}47\,^\circ\mathrm{C}\). Voor PV8 waren de paneelgemiddelden respectievelijk \(-4{,}15\,^\circ\mathrm{C}\) en \(18{,}03\,^\circ\mathrm{C}\). Omdat de sensorperioden niet overlappen, kan niet worden bepaald welk deel van deze verschuiving door weersomstandigheden en welk deel door kanaal- of sensorverschillen komt.
-
 \subsection{Regressiehellingen en onzekerheid}
 
 Tabel~\ref{tab:hour-adjusted} vergelijkt de ongecorrigeerde helling met de helling na correctie voor UTC-uur. De intervallen zijn bepaald met 2.000 bootstrapsteekproeven waarin volledige meetdagen als blokken zijn getrokken. Figuur~\ref{fig:result-slope} zet de hellingen met hun 95\%-intervallen naast elkaar; de nul-lijn markeert geen lineaire samenhang.
@@ -453,6 +417,42 @@ PV8 & \(-1,749\) [\(-2,580\); \(-0,223\)] & \(-2,398\) [\(-3,340\); \(-1,203\)] 
 Voor PV1--PV7 zijn beide hellingen positief. Na correctie voor UTC-uur neemt de puntschatting bij elk van deze panelen af; de gecorrigeerde hellingen lopen uiteen van \(0{,}29\) tot \(1{,}36\,^\circ\mathrm{C}/^\circ\mathrm{C}\). De 95\%-intervallen liggen bij PV1--PV7 boven nul. De positieve relatie blijft in deze gevoeligheidsanalyse dus zichtbaar, maar de lagere hellingen laten zien dat de ruwe relatie deels samenhangt met verschillen tussen uren van de dag. Deze correctie verwijdert niet alle weersinvloeden en maakt de regressie niet causaal.
 
 Bij PV8 blijven de helling en het interval negatief, ook na uurcorrectie. In samenhang met de positieve daggecentreerde correlatie en de extreme metingen is dit geen overtuigend bewijs voor een negatieve temperatuurrespons. Het resultaat laat vooral zien dat de gepoolde regressie gevoelig is voor de structuur en kwaliteit van deze meetreeks.
+
+\subsection{Variatie tussen meetdagen}
+
+Een gepoolde correlatie kan verschillen tussen meetdagen verbergen. Tabel~\ref{tab:within-day} vergelijkt daarom de Pearson-correlatie over alle uurparen met de correlatie na dagcentrering. De laatste kolom telt op hoeveel afzonderlijke dagen de dagcorrelatie positief was. Figuur~\ref{fig:result-daily} toont de correlatie voor iedere paneel-dagcombinatie afzonderlijk.
+
+\begin{table}[htbp]
+\centering
+\caption{Gepoolde en daggecentreerde associaties op basis van 314 uurparen per paneel en 15 meetdagen.}
+\label{tab:within-day}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Paneel & Gepoold \(r\) & Binnen-dag \(r_W\) & \(\beta_W\) & Positieve dagcorrelaties \\
+\midrule
+PV1 & 0,83 & 0,83 & 1,83 & 15/15 \\
+PV2 & 0,36 & 0,74 & 2,33 & 15/15 \\
+PV3 & 0,72 & 0,72 & 2,68 & 14/15 \\
+PV4 & 0,68 & 0,73 & 2,61 & 14/15 \\
+PV5 & 0,77 & 0,77 & 2,37 & 14/15 \\
+PV6 & 0,72 & 0,75 & 2,58 & 14/15 \\
+PV7 & 0,54 & 0,73 & 2,34 & 15/15 \\
+PV8 & \(-0,42\) & 0,46 & 2,34 & 12/15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{resultaten/figuur_resultaten_6_3_dagcorrelaties.pdf}
+\caption{Pearson-correlatie tussen buitenlucht- en paneeltemperatuur per meetdag en per paneel. Elk punt vertegenwoordigt één dag; de gestreepte lijn markeert \(r=0\). De datums op de horizontale as zijn UTC-datums.}
+\label{fig:result-daily}
+\end{figure}
+
+Alle daggecentreerde correlaties zijn positief. Ook per afzonderlijke dag is de correlatie meestal positief: afhankelijk van het paneel op 12 tot 15 van de 15 meetdagen. Dat patroon ondersteunt H1 en H2 voor deze meetreeks. PV8 heeft met 12 positieve dagen de minst consistente dag-tot-dagrelatie, maar de gepoolde negatieve correlatie wordt niet door de meeste afzonderlijke dagen gedragen. Bij PV2 en PV7 is het verschil tussen de gepoolde en binnen-dagcorrelatie eveneens duidelijk. Dit laat zien dat een verband berekend over alle meetdagen niet zonder meer hetzelfde beschrijft als de dagelijkse samenhang.
+
+De gemiddelde meetomstandigheden verschillen bovendien tussen de twee perioden. In de eerste periode (23--28 oktober; 119 uurparen) was de gemiddelde buitenluchttemperatuur \(16{,}26\,^\circ\mathrm{C}\); in de tweede periode (9--17 november; 195 uurparen) was deze \(10{,}47\,^\circ\mathrm{C}\). Voor PV8 waren de paneelgemiddelden respectievelijk \(-4{,}15\,^\circ\mathrm{C}\) en \(18{,}03\,^\circ\mathrm{C}\). Omdat de sensorperioden niet overlappen, kan niet worden bepaald welk deel van deze verschuiving door weersomstandigheden en welk deel door kanaal- of sensorverschillen komt.
 
 \subsection{Meetreeks van PV8}
 
